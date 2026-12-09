@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HuellasCoclé | Bienestar y protección animal en Coclé, Panamá</title>
+<meta name="description" content="Plataforma comunitaria de adopción responsable, mascotas perdidas y encontradas, jornadas de esterilización y organizaciones de protección animal en la provincia de Coclé.">
+<meta name="theme-color" content="#0F3D47">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/shop.css">
+<link rel="stylesheet" href="css/nalai.css">
+<link rel="stylesheet" href="css/redesign.css">
+<link rel="stylesheet" href="css/tema.css">
+</head>
+<body data-page="inicio" data-root="">
+<main id="contenido">
+
+  <section class="hero-new" aria-labelledby="hero-title">
+    <div>
+      <h1 id="hero-title"><span>Cada huella merece</span> <span>un hogar.</span></h1>
+      <p class="lead">Adopta, cuida y acompaña. Encuentra animales que buscan una familia, productos para su bienestar y oportunidades para ayudar a perros y gatos de nuestra comunidad.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="pages/adopciones.html">Conocer adopciones</a><a class="btn btn--outline" href="pages/productos.html">Explorar tienda</a></div>
+    </div>
+    <div class="carrusel" id="carrusel" aria-roledescription="carrusel" aria-label="Fotografías de HuellasCoclé"></div>
+  </section>
+
+  <section class="luces" id="luces" aria-label="Animales que esperan un hogar"></section>
+
+  <section class="section section--tight" aria-labelledby="presentacion">
+    <div class="container intro">
+      <div>
+        <h2 class="visually-hidden" id="presentacion">Presentación de HuellasCoclé</h2>
+        <p class="statement">Una plataforma comunitaria que centraliza la información útil para cuidar y proteger a los animales de Coclé, y que el equipo administrador actualiza sin tocar el código.</p>
+      </div>
+      <dl class="topics">
+        <div><dt>Adopciones</dt><dd>Animales disponibles con fotografías y datos básicos.</dd></div>
+        <div><dt>Perdidos y encontrados</dt><dd>Reportes con lugar de referencia y fecha.</dd></div>
+        <div><dt>Jornadas</dt><dd>Esterilización, campañas y actividades comunitarias.</dd></div>
+        <div><dt>Organizaciones y servicios</dt><dd>Directorio de fundaciones, veterinarias y servicios.</dd></div>
+        <div><dt>NalAI y sopa de letras</dt><dd>Una asistente virtual para orientarte y un juego para aprender.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="accesos">
+    <div class="container">
+      <div class="section-head"><h2 id="accesos">¿Qué necesitas hoy?</h2></div>
+      <div class="access-grid">
+        <a class="access access--adopt" href="pages/adopciones.html">
+          <svg class="access--paw" aria-hidden="true"><use href="#i-paw"/></svg>
+          <div><h3>Adopciones</h3><p>Conoce a los animales que buscan una familia y qué implica adoptar con responsabilidad.</p></div>
+          <div class="access__foot"><span data-count="adopciones">Animales publicados</span><span class="access__go">Ver adopciones</span></div>
+        </a>
+        <a class="access access--lost" href="pages/perdidos-encontrados.html?tipo=perdida">
+          <div><h3>Mascotas perdidas</h3><p>Consulta los reportes y comparte la información con tu comunidad.</p></div>
+          <div class="access__foot"><span data-count="perdida">Reportes</span><span class="access__go">Ver reportes</span></div>
+        </a>
+        <a class="access access--found" href="pages/perdidos-encontrados.html?tipo=encontrada">
+          <div><h3>Mascotas encontradas</h3><p>¿Viste un animal que parece tener hogar? Revisa si alguien lo busca.</p></div>
+          <div class="access__foot"><span data-count="encontrada">Reportes</span><span class="access__go">Ver reportes</span></div>
+        </a>
+        <a class="access access--events" href="pages/jornadas.html">
+          <div><h3>Jornadas y actividades</h3><p>Fechas, horas y lugares de las jornadas registradas por el equipo administrador.</p></div>
+          <div class="access__foot"><span data-count="jornadas">Actividades</span><span class="access__go">Ver jornadas</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="destacados">
+    <div class="container">
+      <div class="section-head"><h2 id="destacados">Destacados</h2><p>Lo más reciente publicado en la plataforma.</p></div>
+      <div class="slider" id="slider" aria-roledescription="carrusel" aria-label="Contenidos destacados"></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="home-adopciones">
+    <div class="container">
+      <div class="section-head"><h2 id="home-adopciones">Animales en adopción</h2><a class="btn btn--outline" href="pages/adopciones.html">Ver todos los animales</a></div>
+      <div class="pets-grid" id="homePets"></div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="home-reportes">
+    <div class="container">
+      <div class="section-head"><h2 id="home-reportes">Perdidos y encontrados</h2><a class="btn btn--outline" href="pages/perdidos-encontrados.html">Ver todos los reportes</a></div>
+      <div class="split-reports">
+        <div><h3>Reportes de mascotas perdidas</h3><div class="report-list" id="homeLost"></div></div>
+        <div><h3>Reportes de mascotas encontradas</h3><div class="report-list" id="homeFound"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="home-jornadas">
+    <div class="container">
+      <div class="section-head"><h2 id="home-jornadas">Próximas jornadas y actividades</h2><a class="btn btn--outline" href="pages/jornadas.html">Ver todas las jornadas</a></div>
+      <div class="event-list" id="homeEvents"></div>
+    </div>
+  </section>
+
+  <section class="section section--teal" aria-labelledby="home-orgs">
+    <div class="container orgs-feature">
+      <div>
+        <h2 id="home-orgs">Organizaciones y servicios</h2>
+        <p class="lead">Un directorio de organizaciones, fundaciones, veterinarias y servicios relacionados con el cuidado animal en Coclé, que se mantiene desde el panel administrativo.</p>
+        <a class="btn btn--primary" href="pages/organizaciones.html">Ver el directorio</a>
+      </div>
+      <ul class="org-links" id="homeOrgs"></ul>
+    </div>
+  </section>
+
+  <section class="section" id="promoSection" aria-labelledby="home-promos" hidden>
+    <div class="container">
+      <div class="section-head"><h2 id="home-promos">Promociones vigentes</h2><a class="btn btn--outline" href="pages/noticias.html">Ver noticias y promociones</a></div>
+      <div class="promo-list" id="homePromos"></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="home-noticias">
+    <div class="container">
+      <div class="section-head"><h2 id="home-noticias">Noticias recientes</h2><a class="btn btn--outline" href="pages/noticias.html">Ver todas las noticias</a></div>
+      <div class="news-grid" id="homeNews"></div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="home-productos">
+    <div class="container">
+      <div class="section-head"><h2 id="home-productos">Productos para tus mascotas</h2><a class="btn btn--outline" href="pages/productos.html">Ver todo el catálogo</a></div>
+      <div class="prod-grid" id="homeProds"></div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="participa">
+    <div class="container">
+      <div class="peek">
+        <div class="peek__panel">
+          <h2 id="participa">Participa y ayuda a difundir</h2>
+          <p>Revisa las actividades, comparte los reportes con tus vecinos y escríbenos si tienes información sobre una mascota perdida o encontrada.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="pages/contacto.html?asunto=Reporte%20de%20mascota">Enviar un reporte</a>
+            <a class="btn btn--light" href="pages/juego.html">Jugar sopa de letras</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="js/core/data.js"></script>
+<script src="js/core/ui.js"></script>
+<script src="js/core/shop.js"></script>
+<script src="js/core/render.js"></script>
+<script src="js/core/identidad.js"></script>
+<script src="js/core/layout.js"></script>
+<script src="js/nalai/nalai-knowledge.js"></script>
+<script src="js/nalai/nalai.js"></script>
+<script src="js/pages/home.js"></script>
+<script src="js/core/scene.js"></script>
+<script>try{var savedHero=localStorage.getItem("hc_hero_photo");if(savedHero){document.querySelectorAll(".world-dog").forEach(function(img){img.src=savedHero;});}}catch(e){}</script>
+<script src="js/pages/vitrina.js"></script>
+</body>
+</html>

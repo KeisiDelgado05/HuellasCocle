@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adopciones | HuellasCoclé</title>
+<meta name="description" content="Animales en adopción en Coclé: fotografías, datos básicos y orientación sobre adopción responsable.">
+<meta name="theme-color" content="#0F3D47">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="../css/pages.css">
+<link rel="stylesheet" href="../css/shop.css">
+<link rel="stylesheet" href="../css/nalai.css">
+<link rel="stylesheet" href="../css/redesign.css">
+<link rel="stylesheet" href="../css/tema.css">
+</head>
+<body data-page="adopciones" data-root="../">
+<main id="contenido">
+
+<section class="page-head page-head--dog"><div class="container">
+  <img class="page-head__dog" src="../img/dog-hero.png" alt="" aria-hidden="true">
+  <div class="page-head__text"><h1>Adopciones</h1>
+  <p class="lead">Conoce a los animales que buscan un hogar. Cada publicación la registra el equipo administrador de la plataforma.</p></div>
+</div></section>
+<section class="section section--tight"><div class="container">
+  <div class="toolbar" id="toolbar">
+    <div class="searchfield"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label class="visually-hidden" for="q">Buscar</label><input class="input" id="q" type="search" data-search placeholder="Buscar por nombre, especie o descripción" autocomplete="off"></div>
+    <div class="filters">
+      <div class="filter-group" role="group" aria-label="Especie"><span class="label">Especie</span><button type="button" class="chip" data-filter="especie" data-value="" aria-pressed="true">Todas</button><button type="button" class="chip" data-filter="especie" data-value="Perro" aria-pressed="false">Perros</button><button type="button" class="chip" data-filter="especie" data-value="Gato" aria-pressed="false">Gatos</button><button type="button" class="chip" data-filter="especie" data-value="Otro" aria-pressed="false">Otros</button></div><div class="filter-group" role="group" aria-label="Sexo"><span class="label">Sexo</span><button type="button" class="chip" data-filter="sexo" data-value="" aria-pressed="true">Todos</button><button type="button" class="chip" data-filter="sexo" data-value="Hembra" aria-pressed="false">Hembra</button><button type="button" class="chip" data-filter="sexo" data-value="Macho" aria-pressed="false">Macho</button></div><div class="filter-group" role="group" aria-label="Tamaño"><span class="label">Tamaño</span><button type="button" class="chip" data-filter="tamano" data-value="" aria-pressed="true">Todos</button><button type="button" class="chip" data-filter="tamano" data-value="Pequeño" aria-pressed="false">Pequeño</button><button type="button" class="chip" data-filter="tamano" data-value="Mediano" aria-pressed="false">Mediano</button><button type="button" class="chip" data-filter="tamano" data-value="Grande" aria-pressed="false">Grande</button></div><div class="filter-group" role="group" aria-label="Esterilizado"><span class="label">Esterilizado</span><button type="button" class="chip" data-filter="esterilizado" data-value="" aria-pressed="true">Todos</button><button type="button" class="chip" data-filter="esterilizado" data-value="Sí" aria-pressed="false">Sí</button><button type="button" class="chip" data-filter="esterilizado" data-value="No" aria-pressed="false">No</button></div>
+      <div class="filter-group" role="group" aria-label="Estado de adopción"><span class="label">Estado</span><button type="button" class="chip" data-filter="estadoAdop" data-value="" aria-pressed="true">Todos</button><button type="button" class="chip" data-filter="estadoAdop" data-value="Disponible" aria-pressed="false">Disponibles</button><button type="button" class="chip" data-filter="estadoAdop" data-value="En proceso" aria-pressed="false">En proceso</button></div>
+      <button type="button" class="btn btn--soft btn--sm" data-reset>Limpiar filtros</button>
+    </div>
+  </div>
+  <p class="results-line" id="results" aria-live="polite"></p>
+  <div class="pets-grid" id="list"></div>
+</div></section>
+<section class="section section--paper" aria-labelledby="responsable"><div class="container commitments">
+  <div><h2 id="responsable">Adopción responsable</h2><p class="lead">Adoptar cambia la vida de un animal, pero también la tuya. Antes de decidir, conviene tener claro qué implica.</p></div>
+  <dl class="commit-list">
+    <div><dt>Compromiso a largo plazo</dt><dd>Un perro o un gato puede vivir más de diez años. La decisión debe tomarla toda la familia.</dd></div>
+    <div><dt>Tiempo y gastos</dt><dd>Alimentación, vacunas, atención veterinaria y tiempo diario de cuidado y paseo.</dd></div>
+    <div><dt>Identificación</dt><dd>Placa o microchip desde el primer día, para que pueda volver a casa si se pierde.</dd></div>
+    <div><dt>Esterilización</dt><dd>Ayuda a evitar camadas no deseadas. Consulta con un médico veterinario cuándo hacerla.</dd></div>
+    <div><dt>Adaptación</dt><dd>Las primeras semanas requieren paciencia, rutina y un espacio seguro.</dd></div>
+    <div><dt>Nunca abandonar</dt><dd>Si ya no puedes cuidar al animal, busca apoyo de una organización antes de abandonarlo.</dd></div>
+  </dl>
+</div></section>
+</main>
+<script src="../js/core/data.js"></script>
+<script src="../js/core/ui.js"></script>
+<script src="../js/core/shop.js"></script>
+<script src="../js/core/render.js"></script>
+<script src="../js/core/identidad.js"></script>
+<script src="../js/core/layout.js"></script>
+<script src="../js/nalai/nalai-knowledge.js"></script>
+<script src="../js/nalai/nalai.js"></script>
+<script src="../js/pages/adopciones.js"></script>
+</body>
+</html>

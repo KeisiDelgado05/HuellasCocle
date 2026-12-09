@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto | HuellasCoclé</title>
+<meta name="description" content="Escríbenos desde el formulario de contacto de HuellasCoclé y consulta las preguntas frecuentes.">
+<meta name="theme-color" content="#0F3D47">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="../css/pages.css">
+<link rel="stylesheet" href="../css/shop.css">
+<link rel="stylesheet" href="../css/nalai.css">
+<link rel="stylesheet" href="../css/redesign.css">
+<link rel="stylesheet" href="../css/tema.css">
+</head>
+<body data-page="contacto" data-root="../">
+<main id="contenido">
+
+<section class="page-head"><div class="container"><h1>Contacto</h1>
+<p class="lead">Escríbenos para consultar sobre una adopción, reportar una mascota o enviar información sobre una actividad.</p></div></section>
+<section class="section section--tight"><div class="container contact-layout">
+  <form class="contact-form" id="contactForm" novalidate>
+    <h2>Envíanos un mensaje</h2>
+    <div id="formStatus" role="status" aria-live="polite"></div>
+    <div class="form-grid">
+      <div class="field full"><label for="nombre">Nombre completo <span class="req" aria-hidden="true">*</span></label><input class="input" id="nombre" name="nombre" type="text" autocomplete="name" required><span class="field-error" id="err-nombre"></span></div>
+      <div class="field"><label for="correo">Correo electrónico <span class="req" aria-hidden="true">*</span></label><input class="input" id="correo" name="correo" type="email" autocomplete="email" required><span class="field-error" id="err-correo"></span></div>
+      <div class="field"><label for="telefono">Teléfono</label><input class="input" id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="Opcional"><span class="field-error" id="err-telefono"></span></div>
+      <div class="field full"><label for="asunto">Asunto <span class="req" aria-hidden="true">*</span></label><input class="input" id="asunto" name="asunto" type="text" required><span class="field-error" id="err-asunto"></span></div>
+      <div class="field full"><label for="mensaje">Mensaje <span class="req" aria-hidden="true">*</span></label><textarea class="textarea" id="mensaje" name="mensaje" required></textarea><span class="field-error" id="err-mensaje"></span></div>
+    </div>
+    <button class="btn btn--primary" type="submit">Enviar mensaje</button>
+    <p class="field-hint" style="margin:1rem 0 0">Los campos con * son obligatorios. Tu mensaje queda registrado en la plataforma y el administrador lo revisa desde su panel.</p>
+  </form>
+  <aside class="contact-aside">
+    <div class="info-lines" id="infoLines"></div>
+    <h2>Preguntas frecuentes</h2>
+    <div class="accordion" id="faq">
+      <details><summary>¿Cómo adopto un animal?</summary><div class="answer">Abre la ficha del animal en Adopciones y pulsa “Solicitar adopción”. Completa el formulario y el equipo revisará tu solicitud.</div></details>
+      <details><summary>¿Cómo reporto una mascota perdida o encontrada?</summary><div class="answer">Escríbenos desde este formulario con el asunto “Reporte de mascota”, la descripción, el lugar de referencia y la fecha. El administrador revisa y publica el reporte.</div></details>
+      <details><summary>¿Dónde veo las próximas jornadas?</summary><div class="answer">En la sección Jornadas encontrarás fecha, hora, lugar y estado de cada actividad registrada.</div></details>
+      <details><summary>¿HuellasCoclé es un refugio?</summary><div class="answer">No. Es una plataforma informativa y comunitaria. Los datos de organizaciones se muestran como referencia y no implican alianzas.</div></details>
+      <details><summary>¿Cómo guardo mis productos favoritos?</summary><div class="answer">Toca el corazón de cualquier producto del catálogo. Tus favoritos se guardan en este navegador y los ves en la página Mis favoritos.</div></details>
+      <details><summary>¿Las compras son reales?</summary><div class="answer">No. El carrito y la confirmación del pedido son simulados: no se realizan pagos ni cobros.</div></details>
+    </div>
+  </aside>
+</div></section>
+</main>
+<script src="../js/core/data.js"></script>
+<script src="../js/core/ui.js"></script>
+<script src="../js/core/shop.js"></script>
+<script src="../js/core/render.js"></script>
+<script src="../js/core/identidad.js"></script>
+<script src="../js/core/layout.js"></script>
+<script src="../js/nalai/nalai-knowledge.js"></script>
+<script src="../js/nalai/nalai.js"></script>
+<script src="../js/pages/contacto.js"></script>
+</body>
+</html>

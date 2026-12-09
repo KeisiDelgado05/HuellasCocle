@@ -1,0 +1,29 @@
+HuellasCoclé - Proyecto semestral de Desarrollo de Software V (UTP)
+
+CÓMO ABRIRLO
+  Abre index.html con doble clic (se recomienda Chrome o Edge).
+  Si usas Firefox y no se conservan los datos entre páginas, ejecuta en esta carpeta:
+      python -m http.server 8000
+  y abre http://localhost:8000
+
+PANEL ADMINISTRATIVO
+  admin/login.html   (también desde el menú de perfil o el pie de página)
+  Usuario: admin     Contraseña: Huellas2026   (se cambia en Configuración)
+  Colaborador: Samuel   Contraseña: HuellasCocle   (acceso limitado)
+    Samuel ve todo el panel y puede crear/editar adopciones, reportes, jornadas, organizaciones,
+    servicios y publicaciones. Es solo lectura en Productos, Pedidos y Solicitudes; no puede eliminar
+    nada ni cambiar la configuración, el acceso, el respaldo ni las imágenes de portada/NalAI.
+    Los permisos se ajustan en js/admin/auth.js (objeto PERMISOS).
+  Acceso académico: las credenciales se guardan en el navegador; no es un sistema de
+  autenticación seguro para producción.
+  Configuración > Apariencia: modo claro, oscuro o automático (se recuerda al recargar).
+
+NOTAS
+  - Toda la información se guarda en LocalStorage del navegador.
+  - Los datos iniciales se cargan solo la primera vez y nunca sobrescriben lo que crees o edites.
+    Para volver a ellos: panel > Configuración > "Restablecer datos iniciales".
+  - Mis favoritos guarda solo productos; Mi carrito finaliza con una confirmación simulada (sin pagos).
+  - Juego: Sopa de letras (pages/juego.html), con tres dificultades.
+  - Tipografías incluidas en fonts/ (DM Sans y Archivo Black, licencia OFL): el sitio no necesita internet.
+  - Animales, productos, noticias, jornadas y organizaciones usan fotografías reales (img/). Se pueden
+    cambiar, añadir o quitar desde el panel como siempre (Ver / Editar / Eliminar siguen igual).

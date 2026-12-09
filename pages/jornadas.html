@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jornadas y actividades | HuellasCoclé</title>
+<meta name="description" content="Jornadas de esterilización, campañas de protección animal y actividades comunitarias en Coclé.">
+<meta name="theme-color" content="#0F3D47">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="../css/pages.css">
+<link rel="stylesheet" href="../css/shop.css">
+<link rel="stylesheet" href="../css/nalai.css">
+<link rel="stylesheet" href="../css/redesign.css">
+<link rel="stylesheet" href="../css/tema.css">
+</head>
+<body data-page="jornadas" data-root="../">
+<main id="contenido">
+
+<section class="page-head"><div class="container"><h1>Jornadas y actividades</h1>
+<p class="lead">Jornadas de esterilización, campañas de protección animal y actividades comunitarias. La información proviene de los registros del administrador.</p></div></section>
+<section class="section section--tight"><div class="container">
+  <div class="toolbar" id="toolbar">
+    <div class="searchfield"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label class="visually-hidden" for="q">Buscar</label><input class="input" id="q" type="search" data-search placeholder="Buscar por nombre, lugar o descripción" autocomplete="off"></div>
+    <div class="filters"><div class="filter-group" role="group" aria-label="Mostrar"><span class="label">Mostrar</span><button type="button" class="chip" data-filter="cuando" data-value="proximas" aria-pressed="true">Próximas</button><button type="button" class="chip" data-filter="cuando" data-value="pasadas" aria-pressed="false">Finalizadas</button><button type="button" class="chip" data-filter="cuando" data-value="" aria-pressed="false">Todas</button></div><div class="filter-group" role="group" aria-label="Tipo"><span class="label">Tipo</span><button type="button" class="chip" data-filter="tipo" data-value="" aria-pressed="true">Todos</button><button type="button" class="chip" data-filter="tipo" data-value="Esterilización" aria-pressed="false">Esterilización</button><button type="button" class="chip" data-filter="tipo" data-value="Campaña" aria-pressed="false">Campañas</button><button type="button" class="chip" data-filter="tipo" data-value="Actividad comunitaria" aria-pressed="false">Comunitarias</button><button type="button" class="chip" data-filter="tipo" data-value="Evento" aria-pressed="false">Eventos</button></div></div>
+  </div>
+  <p class="results-line" id="results" aria-live="polite"></p>
+  <div class="event-list" id="list"></div>
+</div></section>
+</main>
+<script src="../js/core/data.js"></script>
+<script src="../js/core/ui.js"></script>
+<script src="../js/core/shop.js"></script>
+<script src="../js/core/render.js"></script>
+<script src="../js/core/identidad.js"></script>
+<script src="../js/core/layout.js"></script>
+<script src="../js/nalai/nalai-knowledge.js"></script>
+<script src="../js/nalai/nalai.js"></script>
+<script src="../js/pages/jornadas.js"></script>
+</body>
+</html>

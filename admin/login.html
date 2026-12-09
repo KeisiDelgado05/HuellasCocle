@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acceso privado | Admin</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/admin.css">
+<script src="../js/admin/theme.js"></script>
+<link rel="stylesheet" href="../css/redesign.css">
+<link rel="stylesheet" href="../css/tema.css">
+</head>
+<body class="admin" data-admin data-root="../">
+<main class="login-wrap" id="contenido">
+  <div class="login-card">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-paw"/></svg>HuellasCoclé</a>
+    <span class="adm-login-eyebrow">HUELLASCOCLÉ / ACCESO PRIVADO</span>
+    <h1>Login</h1>
+    <p>Acceso de gestión para cuidar cada detalle de la comunidad.</p>
+    <div id="loginMsg" role="alert"></div>
+    <form id="loginForm" novalidate>
+      <div class="field"><label for="user">Usuario</label><input class="input" id="user" type="text" autocomplete="username" required></div>
+      <div class="field"><label for="pass">Contraseña</label><input class="input" id="pass" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn--primary" type="submit">Iniciar sesión</button>
+    </form>
+    <p class="field-hint">Acceso académico: las credenciales se guardan en este navegador y no constituyen un sistema de autenticación seguro para producción.</p>
+    <a class="login-back link" href="../index.html">Volver al sitio</a>
+  </div>
+</main>
+<script src="../js/core/data.js"></script>
+<script src="../js/core/ui.js"></script>
+<script src="../js/core/shop.js"></script>
+<script src="../js/core/render.js"></script>
+<script src="../js/core/identidad.js"></script>
+<script src="../js/core/layout.js"></script>
+<script src="../js/admin/auth.js"></script>
+<script>
+HC.ready(function () {
+  if (HC.Auth.isLogged()) { location.replace("panel.html"); return; }
+  var f = document.getElementById("loginForm"), m = document.getElementById("loginMsg");
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!f.user.value.trim() || !f.pass.value) { m.innerHTML = '<p class="notice notice--error">Completa usuario y contraseña.</p>'; return; }
+    if (HC.Auth.login(f.user.value.trim(), f.pass.value)) location.replace("panel.html");
+    else { m.innerHTML = '<p class="notice notice--error">Usuario o contraseña incorrectos.</p>'; f.pass.value = ""; f.pass.focus(); }
+  });
+});
+</script>
+</body>
+</html>

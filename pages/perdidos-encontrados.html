@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perdidos y encontrados | HuellasCoclé</title>
+<meta name="description" content="Consulta reportes de mascotas perdidas y encontradas en Coclé, con lugar de referencia, fecha e información de contacto autorizada.">
+<meta name="theme-color" content="#0F3D47">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="../css/pages.css">
+<link rel="stylesheet" href="../css/shop.css">
+<link rel="stylesheet" href="../css/nalai.css">
+<link rel="stylesheet" href="../css/redesign.css">
+<link rel="stylesheet" href="../css/tema.css">
+</head>
+<body data-page="perdidos-encontrados" data-root="../">
+<main id="contenido">
+
+<section class="page-head"><div class="container"><h1>Perdidos y encontrados</h1>
+<p class="lead">Reportes de mascotas perdidas y encontradas en la provincia. Compártelos con tus vecinos: una publicación puede ayudar a que un animal vuelva a casa.</p></div></section>
+<section class="section section--tight"><div class="container">
+  <div class="toolbar" id="toolbar">
+    <div class="searchfield"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label class="visually-hidden" for="q">Buscar</label><input class="input" id="q" type="search" data-search placeholder="Buscar por nombre, descripción o lugar" autocomplete="off"></div>
+    <div class="filters"><div class="filter-group" role="group" aria-label="Tipo"><span class="label">Tipo</span><button type="button" class="chip" data-filter="tipo" data-value="" aria-pressed="true">Todos</button><button type="button" class="chip" data-filter="tipo" data-value="perdida" aria-pressed="false">Perdidas</button><button type="button" class="chip" data-filter="tipo" data-value="encontrada" aria-pressed="false">Encontradas</button></div><div class="filter-group" role="group" aria-label="Especie"><span class="label">Especie</span><button type="button" class="chip" data-filter="especie" data-value="" aria-pressed="true">Todas</button><button type="button" class="chip" data-filter="especie" data-value="Perro" aria-pressed="false">Perros</button><button type="button" class="chip" data-filter="especie" data-value="Gato" aria-pressed="false">Gatos</button><button type="button" class="chip" data-filter="especie" data-value="Otro" aria-pressed="false">Otros</button></div><button type="button" class="btn btn--soft btn--sm" data-reset>Limpiar filtros</button></div>
+  </div>
+  <p class="results-line" id="results" aria-live="polite"></p>
+  <div class="report-grid" id="list"></div>
+  <div class="notice notice--action"><p><strong>¿Perdiste o encontraste una mascota?</strong> Envíanos la descripción y el lugar de referencia. El administrador revisa cada reporte antes de publicarlo.</p><a class="btn btn--primary" href="contacto.html?asunto=Reporte%20de%20mascota">Enviar un reporte</a></div>
+</div></section>
+</main>
+<script src="../js/core/data.js"></script>
+<script src="../js/core/ui.js"></script>
+<script src="../js/core/shop.js"></script>
+<script src="../js/core/render.js"></script>
+<script src="../js/core/identidad.js"></script>
+<script src="../js/core/layout.js"></script>
+<script src="../js/nalai/nalai-knowledge.js"></script>
+<script src="../js/nalai/nalai.js"></script>
+<script src="../js/pages/reportes.js"></script>
+</body>
+</html>

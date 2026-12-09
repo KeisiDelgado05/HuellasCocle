@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Productos para mascotas | HuellasCoclé</title>
+<meta name="description" content="Catálogo de productos para el cuidado de perros y gatos: juguetes, correas y collares, camas, comederos, higiene y cuidado.">
+<meta name="theme-color" content="#0F3D47">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="../css/pages.css">
+<link rel="stylesheet" href="../css/shop.css">
+<link rel="stylesheet" href="../css/nalai.css">
+<link rel="stylesheet" href="../css/redesign.css">
+<link rel="stylesheet" href="../css/tema.css">
+</head>
+<body data-page="productos" data-root="../">
+<main id="contenido">
+
+<section class="page-head"><div class="container"><h1>Productos</h1>
+<p class="lead">Artículos para el cuidado de perros y gatos: juguetes, correas y collares, camas, comederos, higiene y cuidado. El catálogo lo gestiona el equipo administrador y las compras son simuladas.</p></div></section>
+<section class="section section--tight"><div class="container">
+  <div class="toolbar" id="toolbar">
+    <div class="searchfield"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label class="visually-hidden" for="q">Buscar productos</label><input class="input" id="q" type="search" data-search placeholder="Buscar por nombre, categoría o descripción" autocomplete="off"></div>
+    <div class="filters"><div class="filter-group" role="group" aria-label="Categoría"><span class="label">Categoría</span><button type="button" class="chip" data-filter="categoria" data-value="" aria-pressed="true">Todas</button><button type="button" class="chip" data-filter="categoria" data-value="Juguetes" aria-pressed="false">Juguetes</button><button type="button" class="chip" data-filter="categoria" data-value="Correas y collares" aria-pressed="false">Correas y collares</button><button type="button" class="chip" data-filter="categoria" data-value="Camas" aria-pressed="false">Camas</button><button type="button" class="chip" data-filter="categoria" data-value="Comederos" aria-pressed="false">Comederos</button><button type="button" class="chip" data-filter="categoria" data-value="Higiene" aria-pressed="false">Higiene</button><button type="button" class="chip" data-filter="categoria" data-value="Cuidado" aria-pressed="false">Cuidado</button></div><div class="filter-group" role="group" aria-label="Para"><span class="label">Para</span><button type="button" class="chip" data-filter="especie" data-value="" aria-pressed="true">Todos</button><button type="button" class="chip" data-filter="especie" data-value="Perro" aria-pressed="false">Perros</button><button type="button" class="chip" data-filter="especie" data-value="Gato" aria-pressed="false">Gatos</button></div><div class="filter-group" role="group" aria-label="Disponibilidad"><span class="label">Disponibilidad</span><button type="button" class="chip" data-filter="disp" data-value="" aria-pressed="true">Todos</button><button type="button" class="chip" data-filter="disp" data-value="si" aria-pressed="false">Solo disponibles</button><button type="button" class="chip" data-filter="disp" data-value="oferta" aria-pressed="false">En oferta</button></div><button type="button" class="btn btn--soft btn--sm" data-reset>Limpiar filtros</button></div>
+  </div>
+  <p class="results-line" id="results" aria-live="polite"></p>
+  <div class="prod-grid" id="list"></div>
+</div></section>
+</main>
+<script src="../js/core/data.js"></script>
+<script src="../js/core/ui.js"></script>
+<script src="../js/core/shop.js"></script>
+<script src="../js/core/render.js"></script>
+<script src="../js/core/identidad.js"></script>
+<script src="../js/core/layout.js"></script>
+<script src="../js/nalai/nalai-knowledge.js"></script>
+<script src="../js/nalai/nalai.js"></script>
+<script src="../js/pages/productos.js"></script>
+</body>
+</html>

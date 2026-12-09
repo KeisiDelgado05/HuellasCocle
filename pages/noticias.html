@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noticias y promociones | HuellasCoclé</title>
+<meta name="description" content="Noticias, promociones y anuncios sobre protección animal, bienestar animal, adopción responsable y actividades comunitarias en Coclé.">
+<meta name="theme-color" content="#0F3D47">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="../css/pages.css">
+<link rel="stylesheet" href="../css/shop.css">
+<link rel="stylesheet" href="../css/nalai.css">
+<link rel="stylesheet" href="../css/redesign.css">
+<link rel="stylesheet" href="../css/tema.css">
+</head>
+<body data-page="noticias" data-root="../">
+<main id="contenido">
+
+<section class="page-head"><div class="container"><h1>Noticias y promociones</h1>
+<p class="lead">Noticias, recomendaciones, promociones y anuncios sobre bienestar y protección animal, publicados desde el sistema de gestión de contenidos.</p></div></section>
+<section class="section section--tight"><div class="container">
+  <div class="toolbar" id="toolbar">
+    <div class="searchfield"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label class="visually-hidden" for="q">Buscar</label><input class="input" id="q" type="search" data-search placeholder="Buscar noticias, recomendaciones o promociones" autocomplete="off"></div>
+    <div class="filters"><div class="filter-group" role="group" aria-label="Tipo"><span class="label">Tipo</span><button type="button" class="chip" data-filter="tipo" data-value="" aria-pressed="true">Todo</button><button type="button" class="chip" data-filter="tipo" data-value="noticia" aria-pressed="false">Noticias</button><button type="button" class="chip" data-filter="tipo" data-value="promocion" aria-pressed="false">Promociones</button><button type="button" class="chip" data-filter="tipo" data-value="anuncio" aria-pressed="false">Anuncios</button></div></div>
+    <div class="filters" id="catFilters"><div class="filter-group" role="group" aria-label="Categoría"><span class="label">Categoría</span><button type="button" class="chip" data-filter="categoria" data-value="" aria-pressed="true">Todas</button><button type="button" class="chip" data-filter="categoria" data-value="Protección animal" aria-pressed="false">Protección animal</button><button type="button" class="chip" data-filter="categoria" data-value="Bienestar animal" aria-pressed="false">Bienestar animal</button><button type="button" class="chip" data-filter="categoria" data-value="Adopción responsable" aria-pressed="false">Adopción responsable</button><button type="button" class="chip" data-filter="categoria" data-value="Jornadas" aria-pressed="false">Jornadas</button><button type="button" class="chip" data-filter="categoria" data-value="Campañas" aria-pressed="false">Campañas</button><button type="button" class="chip" data-filter="categoria" data-value="Actividades comunitarias" aria-pressed="false">Actividades comunitarias</button><button type="button" class="chip" data-filter="categoria" data-value="Recomendaciones" aria-pressed="false">Recomendaciones</button></div></div>
+  </div>
+  <p class="results-line" id="results" aria-live="polite"></p>
+  <div class="news-list" id="list"></div>
+</div></section>
+</main>
+<script src="../js/core/data.js"></script>
+<script src="../js/core/ui.js"></script>
+<script src="../js/core/shop.js"></script>
+<script src="../js/core/render.js"></script>
+<script src="../js/core/identidad.js"></script>
+<script src="../js/core/layout.js"></script>
+<script src="../js/nalai/nalai-knowledge.js"></script>
+<script src="../js/nalai/nalai.js"></script>
+<script src="../js/pages/noticias.js"></script>
+</body>
+</html>

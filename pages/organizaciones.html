@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organizaciones y servicios | HuellasCoclé</title>
+<meta name="description" content="Directorio de organizaciones, fundaciones, veterinarias y servicios relacionados con el cuidado animal en Coclé.">
+<meta name="theme-color" content="#0F3D47">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="../css/pages.css">
+<link rel="stylesheet" href="../css/shop.css">
+<link rel="stylesheet" href="../css/nalai.css">
+<link rel="stylesheet" href="../css/redesign.css">
+<link rel="stylesheet" href="../css/tema.css">
+</head>
+<body data-page="organizaciones" data-root="../">
+<main id="contenido">
+
+<section class="page-head"><div class="container"><h1>Organizaciones y servicios</h1>
+<p class="lead">Directorio de organizaciones, fundaciones, veterinarias y servicios relacionados con los animales en Coclé.</p></div></section>
+<section class="section section--tight"><div class="container">
+  <p class="notice" style="margin-bottom:2rem">Este listado es informativo. HuellasCoclé no tiene alianzas con las organizaciones mencionadas y solo publica datos de contacto verificados.</p>
+  <div class="toolbar" id="toolbar">
+    <div class="searchfield"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label class="visually-hidden" for="q">Buscar</label><input class="input" id="q" type="search" data-search placeholder="Buscar por nombre, servicio o ubicación" autocomplete="off"></div>
+    <div class="filters"><div class="filter-group" role="group" aria-label="Tipo"><span class="label">Tipo</span><button type="button" class="chip" data-filter="tipo" data-value="" aria-pressed="true">Todos</button><button type="button" class="chip" data-filter="tipo" data-value="Organización" aria-pressed="false">Organizaciones</button><button type="button" class="chip" data-filter="tipo" data-value="Fundación" aria-pressed="false">Fundaciones</button><button type="button" class="chip" data-filter="tipo" data-value="Veterinaria" aria-pressed="false">Veterinarias</button><button type="button" class="chip" data-filter="tipo" data-value="Servicio" aria-pressed="false">Servicios</button></div></div>
+  </div>
+  <p class="results-line" id="results" aria-live="polite"></p>
+  <div id="list"></div>
+</div></section>
+</main>
+<script src="../js/core/data.js"></script>
+<script src="../js/core/ui.js"></script>
+<script src="../js/core/shop.js"></script>
+<script src="../js/core/render.js"></script>
+<script src="../js/core/identidad.js"></script>
+<script src="../js/core/layout.js"></script>
+<script src="../js/nalai/nalai-knowledge.js"></script>
+<script src="../js/nalai/nalai.js"></script>
+<script src="../js/pages/organizaciones.js"></script>
+</body>
+</html>

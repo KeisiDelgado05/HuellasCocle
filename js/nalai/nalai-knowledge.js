@@ -2,12 +2,14 @@
 (function () {
   "use strict";
   var HC = window.HC, UI = HC.UI, esc = UI.esc, S = HC.Store;
+  // Aquí se guarda lo que NalAI sabe responder
   var K = (HC.NalaiKB = {});
 
   function a(href, text) { return '<a href="' + HC.url(href) + '">' + esc(text) + "</a>"; }
   function list(items) { return "<p>" + items.join("<br>") + "</p>"; }
 
   K.FAQ = [
+    // Preguntas sugeridas para empezar
     { label: "¿Cómo adopto?", q: "como adopto un animal" },
     { label: "Perdí mi mascota", q: "perdi mi mascota" },
     { label: "Encontré una mascota", q: "encontre una mascota" },
@@ -28,6 +30,7 @@
     { id: "quien", kw: ["quien eres", "que eres", "nalai", "tu nombre", "como te llamas", "que haces", "ayuda", "ayudame", "que puedes"], answer: function () {
       return "<p>Soy NalAI, la asistente virtual de HuellasCoclé. Respondo con la información que está publicada en esta plataforma. Pregúntame por:</p>" + list(["Adopciones", "Mascotas perdidas y encontradas", "Jornadas", "Organizaciones y veterinarias", "Noticias, contacto, favoritos o la sopa de letras"]);
     } },
+    // Ayuda para usar la plataforma
     { id: "usar", kw: ["como uso", "como funciona", "como navego", "guia", "tutorial", "usar la plataforma", "para que sirve", "que puedo hacer", "que ofrece"], answer: function () {
       return "<p>HuellasCoclé tiene estas secciones:</p>" + list([a("pages/adopciones.html", "Adopciones") + ": conoce animales y envía una solicitud", a("pages/perdidos-encontrados.html", "Perdidos y encontrados") + ": consulta reportes", a("pages/jornadas.html", "Jornadas") + ": fechas y lugares", a("pages/organizaciones.html", "Organizaciones") + ": directorio informativo", a("pages/productos.html", "Productos") + ": catálogo con favoritos y carrito", a("pages/juego.html", "Sopa de letras") + ": juego educativo"]) + "<p>Usa la lupa del menú para buscar en todo el sitio.</p>";
     } },
@@ -35,6 +38,7 @@
       var n = S.published("adopciones").length;
       return "<p>" + (n ? "Hay <strong>" + n + (n === 1 ? " animal publicado" : " animales publicados") + "</strong> en adopción." : "Por ahora no hay animales publicados en adopción.") + "</p><p>Entra a " + a("pages/adopciones.html", "Adopciones") + ", usa el buscador y los filtros, abre la ficha de un animal y pulsa “Quiero adoptar” para escribirnos. Ahí también encontrarás la guía de adopción responsable.</p>";
     } },
+    // Respuesta sobre mascotas perdidas
     { id: "perdida", kw: ["perdi", "perdida", "perdido", "extravi", "se escapo", "se perdio", "desaparec", "busco a mi", "busco mi"], answer: function () {
       var n = S.published("reportes").filter(function (r) { return r.tipo === "perdida"; }).length;
       return "<p>Lamento que tu mascota se haya perdido. Revisa los " + a("pages/perdidos-encontrados.html?tipo=perdida", "reportes de mascotas perdidas") + " (hay " + n + " publicados) por si alguien la reportó como encontrada.</p><p>Para publicar un reporte, escríbenos desde " + a("pages/contacto.html?asunto=Reporte%20de%20mascota%20perdida", "Contacto") + " con una descripción, el lugar y la fecha. El administrador lo revisa y lo publica.</p>";
@@ -43,6 +47,7 @@
       var n = S.published("reportes").filter(function (r) { return r.tipo === "encontrada"; }).length;
       return "<p>Gracias por ayudar. Mira los " + a("pages/perdidos-encontrados.html?tipo=encontrada", "reportes de mascotas encontradas") + " (hay " + n + " publicados) y los de " + a("pages/perdidos-encontrados.html?tipo=perdida", "mascotas perdidas") + " por si alguien la busca.</p><p>Si quieres reportarla, envía los datos desde " + a("pages/contacto.html?asunto=Reporte%20de%20mascota%20encontrada", "Contacto") + ".</p>";
     } },
+    // Cómo publicar un reporte
     { id: "reportar", kw: ["reportar", "reporte", "publicar un", "denunciar", "avisar"], answer: function () {
       return "<p>Los reportes los publica el administrador. Envíanos la información desde " + a("pages/contacto.html?asunto=Reporte%20de%20mascota", "el formulario de contacto") + ": nombre o identificación, especie, descripción, lugar de referencia y fecha.</p>";
     } },
@@ -53,6 +58,7 @@
         return "<strong>" + esc(j.nombre) + "</strong>, " + UI.fecha(j.fecha) + (j.hora ? ", " + UI.hora(j.hora) : "") + (j.lugar ? ", " + esc(j.lugar) : "");
       })) + "<p>Todos los detalles están en " + a("pages/jornadas.html", "Jornadas") + ".</p>";
     } },
+    // Información de organizaciones y veterinarias
     { id: "organizaciones", kw: ["organizacion", "fundacion", "veterinari", "veterinario", "clinica", "servicio", "colitas", "huellitas", "spay", "ong", "rescate"], answer: function () {
       var o = S.published("organizaciones");
       var nombres = o.slice(0, 5).map(function (x) { return "• " + esc(x.nombre); });
@@ -63,6 +69,7 @@
       var n = HC.Render.publicadas();
       return "<p>En " + a("pages/noticias.html", "Noticias") + " hay " + n.length + " publicaciones entre noticias, recomendaciones, promociones y anuncios." + (n[0] ? " La más reciente: <strong>" + esc(n[0].titulo) + "</strong>." : "") + "</p>";
     } },
+    // Datos para contactar
     { id: "contacto", kw: ["contacto", "contactar", "contactarlos", "correo", "email", "telefono", "llamar", "escribir", "mensaje", "whatsapp", "direccion", "donde estan", "ubicacion"], answer: function () {
       var c = S.config(), l = [];
       l.push("Ubicación: " + esc(c.ubicacion || "Provincia de Coclé, Panamá"));
@@ -73,6 +80,7 @@
     { id: "favoritos", kw: ["favorito", "guardar", "guardados", "corazon"], answer: function () {
       return "<p>En el catálogo puedes tocar el corazón de un producto para guardarlo. Tus " + a("pages/favoritos.html", "productos favoritos") + " se conservan en este navegador (ahora tienes " + HC.Fav.productos().length + ").</p>";
     } },
+    // Información de productos
     { id: "productos", kw: ["producto", "tienda", "catalogo", "juguete", "correa", "collar", "cama", "comedero", "bolsa", "cepillo", "comprar", "precio", "articulo", "rascador"], answer: function () {
       var p = HC.productosPublicos(), cats = {};
       p.forEach(function (x) { cats[x.categoria] = 1; });
@@ -94,6 +102,7 @@
       return "<p>El " + a("admin/login.html", "acceso del administrador") + " está en el pie de página. Desde allí se gestionan animales, reportes, jornadas, noticias, organizaciones y servicios.</p>";
     } },
     { id: "gracias", kw: ["gracias", "muchas gracias", "te agradezco", "genial", "perfecto"], answer: function () { return "<p>¡Con gusto! Si necesitas algo más, aquí estaré.</p>"; } },
+    // Despedida
     { id: "adios", kw: ["adios", "chao", "hasta luego", "nos vemos"], answer: function () { return "<p>¡Hasta pronto! Cuida mucho a tus peluditos.</p>"; } }
   ];
 
@@ -105,6 +114,7 @@
   K.reply = function (text) {
     var t = " " + UI.norm(text).replace(/[^a-z0-9ñ ]/g, " ").replace(/\s+/g, " ").trim() + " ";
     var best = null, score = 0;
+    // Prepara las palabras clave para compararlas
     K.intents.forEach(function (it) {
       var s = 0;
       it.kw.forEach(function (k) {

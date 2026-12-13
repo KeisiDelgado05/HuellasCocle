@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- Configuración básica de la página -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Título que aparece en la pestaña -->
 <title>Contacto | HuellasCoclé</title>
 <meta name="description" content="Escríbenos desde el formulario de contacto de HuellasCoclé y consulta las preguntas frecuentes.">
 <meta name="theme-color" content="#0F3D47">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<!-- Hojas de estilo que dan el diseño -->
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/layout.css">
 <link rel="stylesheet" href="../css/components.css">
@@ -17,14 +20,18 @@
 <link rel="stylesheet" href="../css/redesign.css">
 <link rel="stylesheet" href="../css/tema.css">
 </head>
+<!-- Contenido visible; sus datos indican qué página es -->
 <body data-page="contacto" data-root="../">
+<!-- Contenido principal de la página -->
 <main id="contenido">
 
+<!-- Encabezado que presenta la sección -->
 <section class="page-head"><div class="container"><h1>Contacto</h1>
 <p class="lead">Escríbenos para consultar sobre una adopción, reportar una mascota o enviar información sobre una actividad.</p></div></section>
 <section class="section section--tight"><div class="container contact-layout">
   <form class="contact-form" id="contactForm" novalidate>
     <h2>Envíanos un mensaje</h2>
+    <!-- Aviso del resultado del envío -->
     <div id="formStatus" role="status" aria-live="polite"></div>
     <div class="form-grid">
       <div class="field full"><label for="nombre">Nombre completo <span class="req" aria-hidden="true">*</span></label><input class="input" id="nombre" name="nombre" type="text" autocomplete="name" required><span class="field-error" id="err-nombre"></span></div>
@@ -38,6 +45,7 @@
   </form>
   <aside class="contact-aside">
     <div class="info-lines" id="infoLines"></div>
+    <!-- Preguntas frecuentes -->
     <h2>Preguntas frecuentes</h2>
     <div class="accordion" id="faq">
       <details><summary>¿Cómo adopto un animal?</summary><div class="answer">Abre la ficha del animal en Adopciones y pulsa “Solicitar adopción”. Completa el formulario y el equipo revisará tu solicitud.</div></details>
@@ -50,11 +58,13 @@
   </aside>
 </div></section>
 </main>
+<!-- Carga de datos y funciones compartidas -->
 <script src="../js/core/data.js"></script>
 <script src="../js/core/ui.js"></script>
 <script src="../js/core/shop.js"></script>
 <script src="../js/core/render.js"></script>
 <script src="../js/core/identidad.js"></script>
+<!-- Agrega el menú y el pie de página comunes -->
 <script src="../js/core/layout.js"></script>
 <script src="../js/nalai/nalai-knowledge.js"></script>
 <script src="../js/nalai/nalai.js"></script>

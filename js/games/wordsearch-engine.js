@@ -1,23 +1,28 @@
 /* HuellasCoclé - Motor de la sopa de letras: generación del tablero y lectura de selecciones (sin DOM) */
 (function () {
   "use strict";
+  // Comparte el espacio global del proyecto
   var HC = (window.HC = window.HC || {});
   var D8 = [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]];
 
+  // Motor de la sopa de letras
   var WS = (HC.WordSearch = {
     LEVELS: {
       facil: { label: "Fácil", size: 10, count: 6, minLen: 4, maxLen: 7, dirs: D8.slice(0, 2), par: 180, desc: "Tablero de 10 × 10, 6 palabras cortas en horizontal y vertical." },
       intermedio: { label: "Intermedio", size: 12, count: 8, minLen: 5, maxLen: 10, dirs: D8.slice(0, 4), par: 300, desc: "Tablero de 12 × 12, 8 palabras que también aparecen en diagonal." },
       dificil: { label: "Difícil", size: 14, count: 10, minLen: 6, maxLen: 14, dirs: D8, par: 480, desc: "Tablero de 14 × 14, 10 palabras largas en las 8 direcciones, incluso al revés." }
     },
+    // Banco de palabras sobre mascotas
     WORDS: ["PERRO", "GATO", "CACHORRO", "GATITO", "ADOPCION", "ADOPTAR", "HOGAR", "RESCATE", "REFUGIO", "VACUNA", "VETERINARIA", "ALIMENTO", "AGUA", "BIENESTAR",
       "CUIDADO", "PASEO", "COLLAR", "CORREA", "ESTERILIZAR", "ESTERILIZACION", "DESPARASITAR", "MASCOTA", "CARINO", "PROTECCION", "RESPONSABLE", "FAMILIA", "PLACA", "MICROCHIP",
       "HIGIENE", "SALUD", "JUEGO", "COMEDERO", "CONSULTA", "VACUNACION", "ABRIGO", "ENCONTRADO", "PERDIDO", "JORNADA", "COMUNIDAD", "NUTRICION"],
     LETTERS: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
 
+    // Mezcla una lista al azar
     shuffle: function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; },
 
     /* Elige palabras compatibles con el nivel y sin que una esté contenida en otra */
+    // Elige las palabras según el nivel
     pickWords: function (lv) {
       var pool = WS.shuffle(WS.WORDS.filter(function (w) { return w.length >= lv.minLen && w.length <= lv.maxLen; })), out = [];
       pool.forEach(function (w) {
@@ -28,6 +33,7 @@
       return out;
     },
 
+    // Intenta colocar una palabra en el tablero
     tryPlace: function (grid, size, word, dirs) {
       var ds = WS.shuffle(dirs);
       for (var attempt = 0; attempt < 250; attempt++) {
@@ -46,6 +52,7 @@
     },
 
     /* Genera un tablero completo y comprueba que todas las palabras estén presentes */
+    // Genera un tablero nuevo
     generate: function (levelKey) {
       var lv = WS.LEVELS[levelKey] || WS.LEVELS.facil;
       for (var tries = 0; tries < 80; tries++) {
@@ -66,11 +73,13 @@
       return null;
     },
 
+    // Comprueba que las palabras sí se puedan leer
     /* Comprueba que cada palabra se lea realmente en el tablero a lo largo de sus celdas */
     verify: function (p) {
       return p.words.every(function (w) { return w.cells.map(function (c) { return p.grid[c[0]][c[1]]; }).join("") === w.text; });
     },
 
+    // Obtiene las casillas en línea recta
     /* Celdas de una línea recta desde a hasta b ajustada a la dirección más cercana (múltiplos de 45°) */
     line: function (size, a, b) {
       var dr = b[0] - a[0], dc = b[1] - a[1];
@@ -85,6 +94,7 @@
       return cells;
     },
     textOf: function (grid, cells) { return cells.map(function (c) { return grid[c[0]][c[1]]; }).join(""); },
+    // Revisa si lo marcado es una palabra buscada
     match: function (text, words) {
       var rev = text.split("").reverse().join("");
       for (var i = 0; i < words.length; i++) if (words[i] === text || words[i] === rev) return words[i];

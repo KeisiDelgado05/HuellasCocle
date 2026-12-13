@@ -1,29 +1,354 @@
-HuellasCoclé - Proyecto semestral de Desarrollo de Software V (UTP)
+🐾 Huellas Coclé
 
-CÓMO ABRIRLO
-  Abre index.html con doble clic (se recomienda Chrome o Edge).
-  Si usas Firefox y no se conservan los datos entre páginas, ejecuta en esta carpeta:
-      python -m http.server 8000
-  y abre http://localhost:8000
+Plataforma web para la adopción, protección y bienestar animal
 
-PANEL ADMINISTRATIVO
-  admin/login.html   (también desde el menú de perfil o el pie de página)
-  Usuario: admin     Contraseña: Huellas2026   (se cambia en Configuración)
-  Colaborador: Samuel   Contraseña: HuellasCocle   (acceso limitado)
-    Samuel ve todo el panel y puede crear/editar adopciones, reportes, jornadas, organizaciones,
-    servicios y publicaciones. Es solo lectura en Productos, Pedidos y Solicitudes; no puede eliminar
-    nada ni cambiar la configuración, el acceso, el respaldo ni las imágenes de portada/NalAI.
-    Los permisos se ajustan en js/admin/auth.js (objeto PERMISOS).
-  Acceso académico: las credenciales se guardan en el navegador; no es un sistema de
-  autenticación seguro para producción.
-  Configuración > Apariencia: modo claro, oscuro o automático (se recuerda al recargar).
+Proyecto semestral de Desarrollo de Software V
 
-NOTAS
-  - Toda la información se guarda en LocalStorage del navegador.
-  - Los datos iniciales se cargan solo la primera vez y nunca sobrescriben lo que crees o edites.
-    Para volver a ellos: panel > Configuración > "Restablecer datos iniciales".
-  - Mis favoritos guarda solo productos; Mi carrito finaliza con una confirmación simulada (sin pagos).
-  - Juego: Sopa de letras (pages/juego.html), con tres dificultades.
-  - Tipografías incluidas en fonts/ (DM Sans y Archivo Black, licencia OFL): el sitio no necesita internet.
-  - Animales, productos, noticias, jornadas y organizaciones usan fotografías reales (img/). Se pueden
-    cambiar, añadir o quitar desde el panel como siempre (Ver / Editar / Eliminar siguen igual).
+Universidad Tecnológica de Panamá (UTP)
+
+Integrantes:
+
+• Keisi Delgado
+• Brayan Bethancourth
+
+
+1. Descripción general del proyecto
+
+Huellas Coclé es una plataforma web desarrollada con el propósito de promover la adopción responsable de animales, facilitar el acceso a información relacionada con el bienestar animal y ofrecer un espacio digital donde los usuarios puedan conocer diferentes iniciativas, servicios y productos relacionados con el cuidado de las mascotas.
+
+El sistema busca crear un punto de encuentro entre las personas interesadas en adoptar, las organizaciones dedicadas a la protección animal y quienes desean colaborar con esta causa.
+
+La plataforma cuenta con una interfaz intuitiva, organizada y adaptable, que permite navegar por sus diferentes secciones y consultar información sobre animales disponibles para adopción, productos, noticias, jornadas y organizaciones.
+
+Además, incorpora un panel administrativo que permite gestionar el contenido del sitio, facilitando el registro, modificación, consulta y administración de la información.
+
+
+2. Objetivos del proyecto
+
+2.1. Objetivo general
+
+Desarrollar una plataforma web que facilite la promoción de la adopción responsable y contribuya a la difusión de información sobre el bienestar y la protección animal en la provincia de Coclé.
+
+2.2. Objetivos específicos
+
+• Promover la adopción responsable mediante la publicación de animales disponibles.
+• Facilitar la consulta de información sobre animales, organizaciones y servicios relacionados con el cuidado animal.
+• Ofrecer un espacio para visualizar productos destinados a las mascotas.
+• Informar sobre noticias, actividades y jornadas relacionadas con la protección animal.
+• Implementar un panel administrativo para gestionar la información de la plataforma.
+• Proporcionar una experiencia de navegación sencilla y organizada.
+• Incorporar funcionalidades interactivas que mejoren la experiencia de los usuarios.
+
+
+3. Tecnologías utilizadas
+
+El proyecto fue desarrollado utilizando tecnologías web fundamentales:
+
+• HTML5: utilizado para estructurar y organizar el contenido de las diferentes páginas.
+• CSS3: utilizado para definir el diseño visual, los colores, las distribuciones, los estilos y la presentación de los elementos.
+• JavaScript: encargado de implementar las funcionalidades interactivas, validaciones, administración de datos y comportamiento dinámico del sitio.
+• LocalStorage: mecanismo de almacenamiento que permite conservar información directamente en el navegador.
+• Tipografías locales: se incluyen DM Sans y Archivo Black dentro de la carpeta fonts/, con licencia OFL.
+
+El sistema funciona directamente desde el navegador y no requiere instalar una base de datos externa para su funcionamiento.
+
+
+4. Estructura general del proyecto
+
+El proyecto se encuentra organizado en diferentes carpetas y archivos para facilitar la identificación, administración y mantenimiento del código.
+
+4.1. Archivos y carpetas principales
+
+• index.html: página principal desde donde se accede al sitio web.
+• admin/: contiene las páginas correspondientes al panel administrativo, incluyendo el inicio de sesión.
+• pages/: almacena las diferentes páginas y secciones de la plataforma, incluyendo el juego.
+• js/: contiene los archivos JavaScript encargados de las funcionalidades generales del sistema.
+• js/admin/: contiene los scripts relacionados con la administración, autenticación y gestión del panel.
+• css/: contiene las hojas de estilo utilizadas para el diseño y presentación visual.
+• img/: almacena las fotografías e imágenes utilizadas en las diferentes secciones.
+• fonts/: contiene las tipografías locales utilizadas en el sitio.
+
+La separación de los archivos permite mantener una estructura organizada y facilita futuras modificaciones.
+
+
+5. Funcionalidades principales del sistema
+
+5.1. Página de inicio
+
+Es la página principal de Huellas Coclé. Desde ella los visitantes pueden conocer el propósito de la plataforma y acceder a sus diferentes secciones mediante el menú de navegación.
+
+Su diseño permite identificar fácilmente las opciones disponibles y desplazarse por el contenido del sitio.
+
+5.2. Adopciones
+
+Esta sección permite visualizar los animales publicados para adopción.
+
+Cada publicación presenta información del animal acompañada de fotografías para que los interesados puedan conocer sus características.
+
+Desde el panel administrativo se pueden crear, consultar, editar y gestionar las publicaciones de adopción.
+
+5.3. Productos
+
+La plataforma incluye una sección destinada a mostrar productos relacionados con el cuidado y bienestar de las mascotas.
+
+Los usuarios pueden consultar los productos disponibles y agregarlos a sus favoritos o al carrito.
+
+5.4. Favoritos
+
+Permite guardar los productos de interés para que el usuario pueda consultarlos posteriormente.
+
+Los favoritos se almacenan en el navegador mediante LocalStorage.
+
+5.5. Carrito de compras
+
+Permite reunir los productos seleccionados por el usuario antes de finalizar el proceso.
+
+El sistema incorpora una confirmación simulada de finalización del carrito. Esta funcionalidad tiene fines demostrativos y académicos, por lo que no procesa pagos reales.
+
+5.6. Organizaciones
+
+Presenta información sobre organizaciones relacionadas con la protección y el bienestar animal.
+
+Su finalidad es dar visibilidad a las iniciativas y entidades que trabajan en beneficio de los animales.
+
+5.7. Servicios
+
+Contiene información sobre servicios relacionados con el cuidado de las mascotas, permitiendo a los visitantes conocer las opciones disponibles dentro de la plataforma.
+
+5.8. Noticias y publicaciones
+
+Esta sección permite mostrar información, novedades y publicaciones relacionadas con el bienestar animal y las actividades de la plataforma.
+
+5.9. Jornadas
+
+Permite consultar información sobre jornadas y actividades relacionadas con la protección animal.
+
+El contenido puede administrarse desde el panel administrativo.
+
+5.10. Juego: Sopa de letras
+
+El proyecto incorpora una actividad interactiva de entretenimiento educativo ubicada en:
+
+pages/juego.html
+
+El juego consiste en encontrar palabras dentro de una sopa de letras y cuenta con tres niveles de dificultad.
+
+Esta funcionalidad complementa la plataforma y aporta un elemento interactivo a la experiencia de navegación.
+
+
+6. Panel administrativo
+
+Huellas Coclé cuenta con un panel administrativo que permite gestionar la información y el contenido publicado en el sitio web.
+
+Para ingresar, se debe acceder al siguiente archivo:
+
+admin/login.html
+
+También es posible acceder desde el menú de perfil o desde el pie de página del sitio.
+
+6.1. Usuarios de acceso
+
+Administrador principal
+
+• Usuario: admin
+• Contraseña inicial: Huellas2026
+
+El administrador principal cuenta con acceso completo al panel y puede gestionar las diferentes secciones, modificar configuraciones y administrar los accesos disponibles.
+
+Colaborador: Samuel
+
+• Usuario: Samuel
+• Contraseña: HuellasCocle
+
+El colaborador dispone de permisos limitados para apoyar en la administración del contenido.
+
+6.2. Permisos del colaborador
+
+El usuario Samuel puede:
+
+• Visualizar el contenido del panel administrativo.
+• Crear y editar publicaciones de adopciones.
+• Gestionar reportes.
+• Crear y editar jornadas.
+• Gestionar organizaciones.
+• Crear y editar servicios.
+• Crear y editar publicaciones.
+
+En las siguientes secciones dispone únicamente de permisos de lectura:
+
+• Productos.
+• Pedidos.
+• Solicitudes.
+
+El colaborador no tiene permitido:
+
+• Eliminar registros.
+• Modificar la configuración general.
+• Cambiar los accesos y permisos.
+• Gestionar respaldos.
+• Modificar las imágenes de portada o NalAI.
+
+Los permisos se encuentran definidos en el archivo:
+
+js/admin/auth.js
+
+Dentro de este archivo se encuentra el objeto PERMISOS, donde se establecen las acciones que puede realizar cada tipo de usuario.
+
+6.3. Configuración del panel
+
+El panel administrativo incluye opciones de configuración para personalizar determinados aspectos del sistema.
+
+Entre ellas se encuentra la sección Apariencia, que permite seleccionar:
+
+• Modo claro.
+• Modo oscuro.
+• Modo automático.
+
+La preferencia seleccionada se conserva al recargar la página.
+
+También se encuentra disponible la opción para restablecer los datos iniciales del sistema.
+
+
+7. Almacenamiento de información
+
+La plataforma utiliza LocalStorage como mecanismo de almacenamiento de datos en el navegador.
+
+Esto permite conservar información entre visitas y recargas de las páginas sin necesidad de utilizar una base de datos externa.
+
+Entre los datos que pueden conservarse se encuentran:
+
+• Información de los animales publicados.
+• Productos registrados.
+• Noticias y publicaciones.
+• Organizaciones.
+• Jornadas.
+• Servicios.
+• Preferencias de apariencia.
+• Datos de favoritos y carrito.
+• Otra información relacionada con las funcionalidades del sitio.
+
+7.1. Datos iniciales
+
+Al abrir la plataforma por primera vez, se cargan los datos iniciales del proyecto.
+
+Estos datos se utilizan como contenido de demostración para que el sistema tenga información disponible desde el primer acceso.
+
+Una vez cargados, no sobrescriben automáticamente los registros que el administrador o colaborador hayan creado o modificado.
+
+Para recuperar la información inicial se debe ingresar al panel administrativo y utilizar la opción:
+
+Configuración → Restablecer datos iniciales.
+
+
+8. Instrucciones para abrir y ejecutar el proyecto
+
+El proyecto no requiere instalación de dependencias ni configuración de una base de datos para su funcionamiento básico.
+
+8.1. Opción 1: Abrir directamente desde el navegador
+
+1. Descargar o descomprimir la carpeta del proyecto.
+2. Localizar el archivo index.html.
+3. Hacer doble clic sobre el archivo.
+4. Seleccionar un navegador para abrirlo.
+
+Se recomienda utilizar Google Chrome o Microsoft Edge para visualizar correctamente las funcionalidades.
+
+8.2. Opción 2: Ejecutar mediante un servidor local
+
+Si se presentan inconvenientes con el almacenamiento de datos o la navegación entre páginas, se recomienda utilizar un servidor local.
+
+Para hacerlo:
+
+1. Abrir la carpeta principal del proyecto.
+2. Abrir una terminal o consola dentro de esa carpeta.
+3. Ejecutar el siguiente comando:
+
+python -m http.server 8000
+
+4. Abrir el navegador.
+5. Escribir la siguiente dirección:
+
+http://localhost:8000
+
+6. Presionar Enter para acceder a la página principal.
+
+Esta alternativa es especialmente útil si se utiliza Firefox o si el navegador presenta restricciones al trabajar con archivos abiertos directamente desde el equipo.
+
+
+9. Consideraciones importantes
+
+• La información del sistema se almacena localmente en el navegador mediante LocalStorage.
+• Los datos no se sincronizan automáticamente entre diferentes navegadores o dispositivos.
+• Si se borran los datos del navegador, se puede perder la información almacenada.
+• Se recomienda utilizar siempre el mismo navegador para conservar los datos de la plataforma.
+• Los datos iniciales se cargan únicamente cuando corresponde y no reemplazan los cambios realizados posteriormente.
+• El carrito de compras cuenta con una confirmación simulada y no realiza transacciones económicas.
+• Las credenciales del panel se almacenan en el navegador, por lo que el mecanismo de autenticación tiene fines académicos y demostrativos. No debe utilizarse como sistema de seguridad para un entorno de producción.
+• La contraseña inicial del administrador puede modificarse desde la sección de Configuración.
+• Las imágenes y fotografías utilizadas por el sistema se encuentran organizadas en la carpeta img/.
+• Las tipografías se encuentran incluidas localmente, por lo que el sitio no depende de una conexión a Internet para cargarlas.
+
+
+10. Recursos visuales
+
+La plataforma utiliza fotografías reales para representar los animales, productos, noticias, jornadas y organizaciones.
+
+Estos recursos se encuentran organizados dentro de la carpeta:
+
+img/
+
+Desde el panel administrativo es posible gestionar las imágenes asociadas al contenido, incluyendo las opciones de visualización, edición y eliminación disponibles según los permisos del usuario.
+
+También se incluyen recursos tipográficos locales dentro de la carpeta fonts/.
+
+Las tipografías utilizadas son:
+
+• DM Sans
+• Archivo Black
+
+Ambas se encuentran incluidas localmente y cuentan con licencia OFL.
+
+
+11. Alcance del proyecto
+
+Huellas Coclé fue desarrollado como parte del proyecto semestral de la asignatura Desarrollo de Software V, con el propósito de aplicar conocimientos de desarrollo web mediante la construcción de una plataforma funcional e interactiva.
+
+El proyecto integra diferentes módulos que trabajan en conjunto para ofrecer una experiencia organizada tanto para los visitantes como para los usuarios encargados de administrar el contenido.
+
+Su desarrollo permite poner en práctica conceptos relacionados con:
+
+• Estructuración de páginas web mediante HTML.
+• Diseño y presentación mediante CSS.
+• Programación de funcionalidades mediante JavaScript.
+• Manipulación y almacenamiento de información.
+• Organización modular de archivos.
+• Validación de formularios y gestión de datos.
+• Control de acceso según roles y permisos.
+• Diseño de interfaces y experiencia de usuario.
+
+
+12. Información académica
+
+Nombre del proyecto: Huellas Coclé
+
+Asignatura: Desarrollo de Software V
+
+Institución: Universidad Tecnológica de Panamá (UTP)
+
+Tipo de proyecto: Proyecto semestral
+
+Año: 2026
+
+Integrantes
+
+• Keisi Delgado
+• Brayan Bethancourth
+
+
+13. Mensaje final
+
+Huellas Coclé representa una iniciativa tecnológica orientada a promover la adopción responsable, la protección y el bienestar animal.
+
+A través de esta plataforma se busca facilitar el acceso a información, dar visibilidad a los animales que necesitan un hogar y contribuir a que más personas conozcan las iniciativas relacionadas con el cuidado animal.
+
+Huellas Coclé – Promoviendo la adopción responsable y el bienestar animal. 🐾

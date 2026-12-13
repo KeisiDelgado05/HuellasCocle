@@ -6,6 +6,7 @@
 
   var SPRITE = '<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>' +
     '<symbol id="i-paw" viewBox="0 0 64 64"><ellipse cx="14" cy="28" rx="6" ry="8" transform="rotate(-20 14 28)"/><ellipse cx="26" cy="15" rx="6.5" ry="9" transform="rotate(-8 26 15)"/><ellipse cx="40" cy="15" rx="6.5" ry="9" transform="rotate(8 40 15)"/><ellipse cx="52" cy="28" rx="6" ry="8" transform="rotate(20 52 28)"/><path d="M32 30c-9 0-17 9-17 17 0 6 5 9 10 9 3 0 5-1 7-1s4 1 7 1c5 0 10-3 10-9 0-8-8-17-17-17z"/></symbol>' +
+    // Iconos SVG que reutiliza todo el sitio
     '<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>' +
     '<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5C5 16 2.5 12.2 2.5 9a5 5 0 0 1 9.5-2.2A5 5 0 0 1 21.5 9c0 3.2-2.5 7-9.5 11.5z"/></symbol>' +
     '<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>' +
@@ -22,6 +23,7 @@
     '<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>' +
     '<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></symbol>' +
     '<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>' +
+    // Icono para ver detalles
     '<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>' +
     '<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>' +
     '<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/></symbol>' +
@@ -38,6 +40,7 @@
     '<symbol id="i-news" viewBox="0 0 24 24"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z"/><path d="M18 8h2v10a2 2 0 0 1-2 2M8 8h7M8 12h7M8 16h4"/></symbol>' +
     '<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>' +
     '<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>' +
+    // Icono de alerta
     '<symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></symbol>' +
     '<symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol>' +
     '<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/></symbol>' +
@@ -46,6 +49,7 @@
     '<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.8 3-6 6.500-6s6.500 2.200 6.500 6M16 5a3.500 3.500 0 0 1 0 7M18 14c2 .8 3.500 2.600 3.500 6"/></symbol>' +
     '</defs></svg>';
 
+  // Enlaces del menú principal
   var NAV = [
     ["Inicio", "index.html"],
     ["Adopciones", "pages/adopciones.html"],
@@ -64,6 +68,7 @@
   function header() {
     var cur = currentFile();
     var tipo = new URLSearchParams(location.search).get("tipo"), crumb = "";
+    // Crea un enlace y marca la página actual
     function link(label, path, group) {
       var parts = path.split("?"), on = parts[0].split("/").pop() === cur && (!parts[1] || parts[1] === "tipo=" + tipo) && !crumb;
       if (on) crumb = (group ? group + " / " : "") + label;
@@ -94,6 +99,7 @@
       "</div></div></header>";
   }
 
+  // Arma el pie de página
   function footer() {
     var cfg = HC.Store.config();
     var nav = NAV.map(function (n) { return '<li><a href="' + HC.url(n[1]) + '">' + n[0] + "</a></li>"; }).join("");
@@ -121,6 +127,7 @@
     var panel = document.getElementById("searchPanel"), input = document.getElementById("searchInput"), out = document.getElementById("searchResults"), t;
     function open() { panel.classList.add("is-open"); setTimeout(function () { input.focus(); }, 30); }
     function close() { panel.classList.remove("is-open"); }
+    // Atiende los clics generales de los componentes
     document.addEventListener("click", function (e) {
       if (e.target.closest("[data-search-open]")) open();
       if (e.target.closest("[data-search-close]") || e.target === panel) close();
@@ -143,6 +150,7 @@
 
   L.fitText = function () {};
 
+  // Mensaje de bienvenida
   function welcome() {
     if (document.body.getAttribute("data-page") !== "inicio") return;
     try { if (sessionStorage.getItem("hc_welcome")) return; sessionStorage.setItem("hc_welcome", "1"); } catch (e) {}
@@ -157,6 +165,7 @@
 
   function init() {
     if (document.body.hasAttribute("data-admin")) { document.body.insertAdjacentHTML("afterbegin", SPRITE); return; }
+    // Inserta el encabezado y demás partes comunes
     document.body.insertAdjacentHTML("afterbegin", SPRITE + header());
     document.body.insertAdjacentHTML("beforeend", footer() + searchPanel());
 
@@ -180,6 +189,7 @@
     function setProfile(open) { pm.classList.toggle("is-open", open); pb.setAttribute("aria-expanded", open ? "true" : "false"); }
     pb.addEventListener("click", function (e) { e.stopPropagation(); setProfile(!pm.classList.contains("is-open")); });
     document.addEventListener("click", function (e) { if (!e.target.closest(".profile")) setProfile(false); });
+    // Permite cerrar con el teclado
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") setProfile(false); });
     var mainEl = document.getElementById("contenido"), rt;
     if (mainEl && "MutationObserver" in window) new MutationObserver(function () { clearTimeout(rt); rt = setTimeout(function () { UI.observeReveal(); }, 40); }).observe(mainEl, { childList: true, subtree: true });

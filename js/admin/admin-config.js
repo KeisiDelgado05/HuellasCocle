@@ -1,10 +1,13 @@
 /* HuellasCoclé - Definición de módulos del panel (CRUD, CMS y catálogo) */
 (function () {
   var HC = window.HC;
+  // Listas de opciones que se repiten en varios formularios
   var ESTADOS = [["publicado", "Publicado"], ["borrador", "Borrador"], ["inactivo", "Inactivo"]];
   var ESPECIES = [["Perro", "Perro"], ["Gato", "Gato"], ["Otro", "Otro"]];
   var estado = { k: "estado", l: "Estado de publicación", t: "select", opts: ESTADOS, def: "publicado", req: true };
+  // Campo común para subir fotografías
   var imgs = function (hint) { return { k: "imagenes", l: "Fotografías", t: "images", hint: hint || "Puedes subir varias imágenes; se optimizan y se guardan en este navegador.", full: true }; };
+  // Crea campos numéricos con sus límites
   var num = function (label, min) {
     return function (v) {
       if (v === "" || v == null) return "";
@@ -13,8 +16,10 @@
   };
 
   var ESTADO_CLS = { publicado: "ok", borrador: "peach", inactivo: "off", pendiente: "peach", "en revisión": "info", aprobada: "ok", rechazada: "danger", nuevo: "peach", confirmado: "info", entregado: "ok", cancelado: "danger" };
+  // Nombres y colores para mostrar cada estado
   var ESTADO_LBL = { publicado: "Publicado", borrador: "Borrador", inactivo: "Inactivo", pendiente: "Pendiente", "en revisión": "En revisión", aprobada: "Aprobada", rechazada: "Rechazada", nuevo: "Nuevo", confirmado: "Confirmado", entregado: "Entregado", cancelado: "Cancelado" };
 
+  // Campos compartidos por organizaciones y servicios
   var orgFields = function (tipos) {
     return [
       { k: "nombre", l: "Nombre", t: "text", req: true, full: true },
@@ -30,7 +35,9 @@
   };
 
   HC.ADMIN = {
+    // Se publican los estados para que otros archivos los usen
     ESTADO_CLS: ESTADO_CLS, ESTADO_LBL: ESTADO_LBL,
+    // Orden y grupos del menú lateral
     /* Orden y agrupación de la barra lateral */
     NAV: [
       ["resumen", "Resumen", "grid"],
@@ -38,6 +45,7 @@
       ["jornadas", null, null], ["organizaciones", null, null], ["servicios", null, null], ["publicaciones", null, null],
       ["productos", null, null], ["pedidos", null, null], ["mensajes", "Mensajes", "mail"], ["ajustes", "Configuración", "settings"]
     ],
+    // Cada módulo define sus columnas, filtros y formulario
     ENTITIES: {
       adopciones: {
         label: "Animales en adopción", single: "animal", col: "adopciones", title: "nombre", icon: "paw", thumb: true, pendingBadge: "borrador",
@@ -57,6 +65,7 @@
         ]
       },
       perdidas: {
+        // Módulo de reportes de mascotas perdidas
         label: "Mascotas perdidas", single: "reporte de mascota perdida", col: "reportes", preset: { tipo: "perdida" }, title: "nombre", icon: "alert", thumb: true, pendingBadge: "borrador",
         cols: [["especie", "Especie"], ["lugar", "Lugar"], ["fechaSuceso", "Fecha", "fecha"]], filter2: { k: "especie", l: "Especie" },
         fields: [
@@ -70,6 +79,7 @@
         ]
       },
       encontradas: {
+        // Módulo de reportes de mascotas encontradas
         label: "Mascotas encontradas", single: "reporte de mascota encontrada", col: "reportes", preset: { tipo: "encontrada" }, title: "nombre", icon: "check-circle", thumb: true, pendingBadge: "borrador",
         cols: [["especie", "Especie"], ["lugar", "Lugar"], ["fechaSuceso", "Fecha", "fecha"]], filter2: { k: "especie", l: "Especie" },
         fields: [

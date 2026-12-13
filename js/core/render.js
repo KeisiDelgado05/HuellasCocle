@@ -8,6 +8,7 @@
   R.TIPO_PUB = { noticia: "Noticia", promocion: "Promoción", anuncio: "Anuncio" };
 
   HC.contactUrl = function (asunto, mensaje) {
+    // Enlace a contacto con el asunto ya escrito
     return HC.url("pages/contacto.html") + "?asunto=" + encodeURIComponent(asunto || "") + "&mensaje=" + encodeURIComponent(mensaje || "");
   };
   R.trunc = function (t, n) { t = String(t || ""); return t.length > n ? t.slice(0, n - 1).trim() + "…" : t; };
@@ -19,6 +20,7 @@
     var inner = src
       ? '<img src="' + esc(UI.img(src)) + '" alt="' + esc(opts.alt || "") + '" loading="lazy"' + (it.fondo === "peach" ? ' style="object-position:42% 40%"' : "") + ">"
       : '<span class="photo-placeholder"><svg aria-hidden="true"><use href="#i-paw"/></svg><span>Sin fotografía</span></span>';
+    // Devuelve la imagen o su reemplazo
     return '<span class="' + cls + '">' + inner + "</span>";
   };
 
@@ -35,6 +37,7 @@
       '<div class="pet__foot"><button type="button" class="btn btn--soft btn--sm" data-open="adopciones:' + a.id + '">' + UI.icon("eye") + 'Consultar detalles</button></div></div></article>';
   };
 
+  // Tarjetas de mascotas perdidas y encontradas
   /* ---- Perdidos y encontrados ---- */
   R.reporte = function (r) {
     var perdida = r.tipo === "perdida";
@@ -49,6 +52,7 @@
   /* ---- Jornadas ---- */
   R.jornada = function (j) {
     var dm = UI.diaMes(j.fecha), est = UI.estadoActividad(j);
+    // Elige el color según el estado de la actividad
     var cls = est === "Finalizada" ? "status--off" : est === "Cancelada" ? "status--danger" : est === "Hoy" || est === "En curso" ? "status--solid" : "status--ok";
     return '<article class="event' + (est === "Finalizada" || est === "Cancelada" ? " is-past" : "") + '">' +
       '<div class="event__date" aria-label="' + esc(UI.fecha(j.fecha)) + '"><strong>' + dm.dia + "</strong><span>" + dm.mes + "</span></div>" +
@@ -69,6 +73,7 @@
       "<p>" + esc(R.trunc(n.descripcion, variant === "feature" ? 200 : 120)) + "</p></div></article>";
   };
 
+  // Tarjetas de organizaciones
   /* ---- Organizaciones ---- */
   R.org = function (o) {
     var datos = [];
@@ -83,6 +88,7 @@
       '<div class="org__foot"><button type="button" class="btn btn--soft btn--sm" data-open="organizaciones:' + o.id + '">' + UI.icon("eye") + 'Ver detalles</button></div></article>';
   };
 
+  // Tarjetas de productos
   /* ---- Productos ---- */
   R.price = function (p) {
     return HC.enOferta(p) ? '<strong>' + HC.money(HC.precio(p)) + "</strong> <s>" + HC.money(HC.precioBase(p)) + "</s>" : "<strong>" + HC.money(HC.precio(p)) + "</strong>";
@@ -98,6 +104,7 @@
       '<div class="prod__buy"><span class="prod__price">' + R.price(p) + '</span><button type="button" class="btn btn--primary btn--sm" data-add="' + p.id + '"' + (agotado ? " disabled" : "") + ">" + (agotado ? "Agotado" : "Agregar") + "</button></div></div></article>";
   };
 
+  // Ventana con el detalle de un registro
   /* ---- Detalle (modal) ---- */
   function facts(rows) {
     var h = rows.filter(function (r) { return r[1]; }).map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("");
@@ -161,6 +168,7 @@
     if (!it) { UI.toast("No se encontró la publicación.", "error"); return; }
     var box = UI.openModal(R.detail(col, it), { label: "Detalle" });
     UI.bindGallery(box, it.imagenes || [], "");
+    // Actualiza las marcas de favoritos
     HC.Fav.sync();
   };
 
@@ -203,6 +211,7 @@
   /* ---- Búsqueda general ---- */
   R.searchAll = function (q) {
     q = UI.norm(q.trim());
+    // El buscador necesita al menos dos letras
     if (q.length < 2) return [];
     var spec = {
       adopciones: { t: function (x) { return x.nombre; }, s: function (x) { return [x.especie, x.edad, x.sexo].filter(Boolean).join(", "); }, f: ["nombre", "especie", "descripcion", "info", "sexo", "tamano", "edad"] },
@@ -222,6 +231,7 @@
     return out;
   };
 
+  // Utilidades para las listas públicas
   /* ---- Utilidades de listas públicas ---- */
   R.pubVisible = function (n) {
     if (n.estado !== "publicado") return false;

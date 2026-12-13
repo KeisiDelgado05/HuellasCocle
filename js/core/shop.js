@@ -1,18 +1,22 @@
 /* HuellasCoclé - Catálogo: favoritos (solo productos) y carrito de compras */
 (function () {
   "use strict";
+  // Accesos a la interfaz y al almacén
   var HC = window.HC, UI = HC.UI, S = HC.Store;
 
   HC.stock = function (p) { return Math.max(0, parseInt(p.stock, 10) || 0); };
   HC.precioBase = function (p) { return parseFloat(p.precio) || 0; };
+  // Calcula el precio, con promoción si la hay
   HC.precio = function (p) { var o = parseFloat(p.precioPromo) || 0, b = HC.precioBase(p); return o > 0 && o < b ? o : b; };
   HC.enOferta = function (p) { return HC.precio(p) < HC.precioBase(p); };
   HC.money = function (n) { return "B/. " + Number(n).toFixed(2); };
   HC.disponibilidad = function (p) { var s = HC.stock(p); return s === 0 ? "Agotado" : s <= HC.LOW_STOCK ? "Pocas unidades" : "Disponible"; };
+  // Solo se muestran los productos publicados
   HC.productosPublicos = function () { return S.published("productos"); };
 
   /* ---------- Favoritos (solo productos) ---------- */
   var FKEY = "fav_prod";
+  // Manejo de favoritos
   var Fav = (HC.Fav = {
     ids: function () { return S.read(FKEY, []); },
     list: function () { return Fav.ids().map(function (id) { return { c: "productos", id: id }; }); },
@@ -25,6 +29,7 @@
       return i < 0;
     },
     /* Productos favoritos que siguen publicados */
+    // Lista los productos marcados como favoritos
     productos: function () {
       return Fav.ids().map(function (id) { return S.get("productos", id); }).filter(function (p) { return p && p.estado === "publicado"; });
     },
@@ -42,10 +47,12 @@
     }
   });
 
+  // Carrito de compras
   /* ---------- Carrito ---------- */
   var CKEY = "carrito";
   var Cart = (HC.Cart = {
     raw: function () { return S.read(CKEY, []); },
+    // Descarta líneas sin existencias o no publicadas
     /* Líneas válidas: producto publicado, con existencias y cantidad ajustada al stock */
     lines: function () {
       var changed = false, out = [];
@@ -60,6 +67,7 @@
       if (changed) S.write(CKEY, kept);
       return out;
     },
+    // Cuenta las unidades del carrito
     count: function () { return Cart.lines().reduce(function (n, l) { return n + l.q; }, 0); },
     totals: function () {
       var ls = Cart.lines(), sub = ls.reduce(function (n, l) { return n + l.sub; }, 0);
@@ -89,6 +97,7 @@
       document.querySelectorAll(".cart-count").forEach(function (c) { c.textContent = n; c.hidden = n === 0; });
       document.dispatchEvent(new CustomEvent("hc:cartchange"));
     },
+    // Registra el pedido simulado y descuenta inventario
     /* Confirmación simulada: registra el pedido y descuenta existencias. No hay pagos reales. */
     checkout: function (cliente) {
       var ls = Cart.lines();
@@ -120,6 +129,7 @@
       return;
     }
     var a = e.target.closest("[data-add]");
+    // Agrega al carrito al pulsar el botón
     if (a) { e.preventDefault(); e.stopPropagation(); Cart.add(a.getAttribute("data-add"), 1); }
   });
   window.addEventListener("storage", function () { Fav.sync(); Cart.sync(); });

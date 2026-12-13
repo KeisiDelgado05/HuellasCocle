@@ -6,6 +6,7 @@
   HC.url = function (p) { return HC.root + p; };
   HC.PAGES = {
     adopciones: "pages/adopciones.html",
+    // Rutas de las páginas según el tipo de contenido
     productos: "pages/productos.html",
     reportes: "pages/perdidos-encontrados.html",
     jornadas: "pages/jornadas.html",
@@ -28,6 +29,7 @@
   UI.norm = function (s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
 
   /* ---- Fechas ---- */
+  // Convierte el texto de una fecha en un objeto Date
   function parse(iso) { return iso ? new Date(iso + "T00:00:00") : null; }
   UI.fecha = function (iso) {
     var d = parse(iso); if (!d || isNaN(d)) return "";
@@ -46,6 +48,7 @@
     var p = h.split(":"); var H = +p[0], M = p[1] || "00";
     return (H % 12 || 12) + ":" + M + " " + (H >= 12 ? "p. m." : "a. m.");
   };
+  // Calcula si una actividad es próxima o pasada
   UI.estadoActividad = function (j) {
     var e = j.estadoActividad || "Programada";
     if (e === "Cancelada" || e === "En curso") return e;
@@ -56,6 +59,7 @@
 
   /* ---- Avisos ---- */
   UI.toast = function (msg, type) {
+    // Avisos breves en pantalla
     var wrap = document.querySelector(".toast-wrap");
     if (!wrap) { wrap = document.createElement("div"); wrap.className = "toast-wrap"; wrap.setAttribute("aria-live", "polite"); document.body.appendChild(wrap); }
     var t = document.createElement("div");
@@ -66,6 +70,7 @@
 
   /* ---- Modal ---- */
   var modalEl, lastFocus;
+  // Crea la ventana emergente solo cuando hace falta
   function ensureModal() {
     if (modalEl) return modalEl;
     modalEl = document.createElement("div");
@@ -93,6 +98,7 @@
     lastFocus = document.activeElement;
     m.querySelector(".modal__panel").className = "modal__panel" + (opts.small ? " modal__panel--sm" : "");
     m.setAttribute("aria-label", opts.label || "Ventana");
+    // Coloca el contenido dentro de la ventana
     m.querySelector(".modal__content").innerHTML = html;
     m.classList.add("is-open"); document.body.classList.add("modal-open");
     m.querySelector(".modal__panel").scrollTop = 0;
@@ -102,6 +108,7 @@
   };
   UI.closeModal = function () {
     if (!modalEl || !modalEl.classList.contains("is-open")) return;
+    // Cierra la ventana emergente
     modalEl.classList.remove("is-open"); document.body.classList.remove("modal-open");
     if (typeof HC.UI.onModalClose === "function") { HC.UI.onModalClose(); HC.UI.onModalClose = null; }
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -125,6 +132,7 @@
       lb.querySelector(".lb-prev").addEventListener("click", function () { lb._go(-1); });
       lb.querySelector(".lb-next").addEventListener("click", function () { lb._go(1); });
     }
+    // Galería ampliada de imágenes
     lb._list = list; lb._i = idx || 0;
     lb._go = function (d) { lb._i = (lb._i + d + lb._list.length) % lb._list.length; lb.querySelector("img").src = UI.img(lb._list[lb._i]); };
     lb.querySelector("img").src = UI.img(list[lb._i]);
@@ -159,6 +167,7 @@
     if (v && HC.Render) { var p = v.split(":"); setTimeout(function () { HC.Render.openDetail(p[0], p[1]); }, 250); }
   };
 
+  // Anima los elementos al aparecer en pantalla
   /* ---- Revelado al desplazarse (solo imágenes y bloques marcados) ---- */
   var AUTO = ".section-head, .statement, .topics div, .access, .event, .report, .org, .commit-list div, .plain-list li, .mv > div, .member, .peek__panel, .promo, .cart-line, .page-head .lead";
   UI.observeReveal = function (scope) {
@@ -184,6 +193,7 @@ window.HC.ready = function (fn) {
 
 /* ---- Buscador y filtros por categorías (reutilizable) ---- */
 (function () {
+  // Buscador y filtros que reutilizan varias páginas
   var HC = window.HC, UI = HC.UI;
   HC.Filters = {
     /* root: contenedor con [data-search] y botones [data-filter][data-value]. Devuelve el estado. */

@@ -1,15 +1,19 @@
+/* Catálogo de productos */
 /* ---------- Catálogo ---------- */
 .prod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1.5rem, 2.5vw, 2.25rem) clamp(1rem, 2vw, 1.5rem); }
 .prod { display: flex; flex-direction: column; gap: .9rem; min-width: 0; }
+/* Imagen del producto y sus etiquetas */
 .prod__media { position: relative; border-radius: var(--r-m); overflow: hidden; }
 .prod__hit { display: block; border: 0; padding: 0; background: none; width: 100%; }
 .prod__photo { aspect-ratio: 1 / 1; width: 100%; border-radius: var(--r-m); }
 .prod__flag { position: absolute; left: .7rem; top: .7rem; background: var(--peach); color: var(--teal); font-size: .78rem; font-weight: 700; padding: .2rem .65rem; border-radius: 999px; }
 .prod__info h3 { font-size: 1.15rem; letter-spacing: -0.01em; line-height: 1.2; }
 .prod__meta { margin: .25rem 0 0; color: var(--muted); font-size: .9rem; }
+/* Existencias disponibles */
 .prod__stock { margin: .2rem 0 .6rem; font-size: .88rem; font-weight: 500; color: var(--ok); }
 .prod__stock.is-low { color: #b86b2c; }
 .prod__stock.is-out { color: var(--danger); }
+/* Precio y botón de compra */
 .prod__buy { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
 .prod__price strong { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: -0.02em; }
 .prod__price s { color: var(--muted); font-size: .92rem; margin-left: .3rem; }
@@ -21,6 +25,7 @@
 .fav-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2rem; }
 .fav-bar:empty { display: none; }
 
+/* Carrito de compras */
 /* ---------- Carrito ---------- */
 .cart-layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
 .cart-lines { display: grid; }
@@ -30,12 +35,14 @@
 .cart-line h3 { font-size: 1.15rem; margin-bottom: .2rem; }
 .cart-line p { margin: 0; color: var(--muted); font-size: .92rem; }
 .cart-line .link { font-size: .9rem; margin-top: .4rem; }
+/* Control de cantidades */
 .qty { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); }
 .qty button { width: 38px; height: 38px; border: 0; background: none; border-radius: 50%; display: grid; place-items: center; }
 .qty button:hover:not([disabled]) { background: var(--tint-teal); }
 .qty button[disabled] { opacity: .35; cursor: not-allowed; }
 .qty output { min-width: 2.2rem; text-align: center; font-weight: 700; }
 .cart-line__sub { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; min-width: 5.5rem; text-align: right; }
+/* Resumen del pedido */
 .cart-summary { position: sticky; top: calc(var(--header-h) + 1rem); background: var(--paper); border-radius: var(--r-l); padding: 1.75rem; }
 .cart-summary h2 { font-size: 1.6rem; margin-bottom: 1.1rem; }
 .sum-lines { display: grid; gap: .55rem; margin: 0 0 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); font-size: .95rem; }
@@ -49,13 +56,16 @@
 @media (max-width: 960px) { .cart-layout { grid-template-columns: 1fr; } .cart-summary { position: static; } }
 @media (max-width: 620px) { .cart-line { grid-template-columns: 72px minmax(0, 1fr); } .cart-line .photo { width: 72px; height: 72px; } .cart-line .qty, .cart-line__sub { grid-column: 2; text-align: left; } }
 
+/* Confirmación de compra */
 .order-ok { text-align: center; padding: clamp(1.75rem, 5vw, 3rem); }
 .order-ok .code { font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; margin: .5rem 0 1rem; }
 .checkout { padding: clamp(1.5rem, 4vw, 2.5rem); }
+/* Formulario de pago simulado */
 .checkout h2 { font-size: 2rem; margin-bottom: 1rem; }
 .prod__info { display: flex; flex-direction: column; flex: 1; }
 .prod__buy { margin-top: auto; }
 
+/* Promociones */
 /* ---------- Promociones ---------- */
 .promo-list { display: grid; }
 .promo { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 1.5rem 2rem; align-items: center; padding: 1.4rem 0; border-top: 1px solid var(--line); }

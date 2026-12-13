@@ -4,6 +4,7 @@ HC.ready(function () {
   var KEY = "juego_sopa", PTS = 10, MAX_HINTS = 3;
   var level = "facil", game = null;
 
+  // Lee los mejores puntajes
   function best() { return HC.Store.read(KEY, {}); }
   function fmt(s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
   function stopTimer() { if (game && game.timer) { clearInterval(game.timer); game.timer = null; } }
@@ -23,6 +24,7 @@ HC.ready(function () {
   }
 
   /* ---------- Partida ---------- */
+  // Comienza una partida en el nivel elegido
   function start(lv) {
     var puzzle = WS.generate(lv);
     if (!puzzle) { UI.toast("No se pudo generar el tablero. Inténtalo de nuevo.", "error"); return; }
@@ -36,6 +38,7 @@ HC.ready(function () {
   function drawBoard() {
     var p = game.p, lv = WS.LEVELS[game.level], n = p.size, cells = "";
     for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) cells += '<button type="button" class="cell" data-r="' + r + '" data-c="' + c + '" tabindex="' + (r === 0 && c === 0 ? 0 : -1) + '" aria-label="Letra ' + p.grid[r][c] + ", fila " + (r + 1) + ", columna " + (c + 1) + '">' + p.grid[r][c] + "</button>";
+    // Dibuja el tablero y el panel
     root.innerHTML = '<div class="sopa__play"><div class="sopa__boardwrap"><div class="board" id="board" role="grid" aria-label="Tablero de sopa de letras" style="--n:' + n + '">' + cells + "</div>" +
       '<p class="sopa__msg" id="gMsg" role="status">Marca una palabra arrastrando sobre las letras.</p></div>' +
       '<div class="sopa__top" role="group" aria-label="Marcador"><div class="stats"><div><span>Tiempo</span><strong id="gTime">0:00</strong></div><div><span>Puntaje</span><strong id="gScore">0</strong></div><div><span>Nivel</span><strong>' + lv.label + "</strong></div></div>" +
@@ -53,6 +56,7 @@ HC.ready(function () {
   function clearSel() { document.querySelectorAll(".cell.is-sel,.cell.is-start").forEach(function (e) { e.classList.remove("is-sel", "is-start"); }); }
   function paintSel(cells) { clearSel(); cells.forEach(function (p) { var e = $cell(p[0], p[1]); if (e) e.classList.add("is-sel"); }); }
   function cellFromEvent(e) {
+    // Detecta la casilla bajo el dedo o el puntero
     var el = document.elementFromPoint(e.clientX, e.clientY); el = el && el.closest && el.closest(".cell");
     return el ? [+el.getAttribute("data-r"), +el.getAttribute("data-c")] : null;
   }
@@ -78,6 +82,7 @@ HC.ready(function () {
       else { game.pending = start; clearSel(); if (start) { var e0 = $cell(start[0], start[1]); e0.classList.add("is-start"); msg("Ahora toca la última letra de la palabra."); } start = null; }
     }
     board.addEventListener("pointerup", end); board.addEventListener("pointercancel", function () { game.dragging = false; clearSel(); start = null; });
+    // Control con teclado
     /* Teclado: flechas para moverse, Enter o espacio para marcar inicio y fin */
     board.addEventListener("keydown", function (e) {
       var d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key], n = game.p.size;
@@ -96,6 +101,7 @@ HC.ready(function () {
   }
 
   function evaluate(cells) {
+    // Limpia la selección
     clearSel(); game.pending = null;
     if (cells.length < 2) return;
     var text = WS.textOf(game.p.grid, cells), word = WS.match(text, game.p.words.map(function (w) { return w.text; }));
@@ -104,6 +110,7 @@ HC.ready(function () {
       msg("“" + text + "” no está en la lista. Inténtalo de nuevo.", "bad"); return;
     }
     if (Object.prototype.hasOwnProperty.call(game.found, word)) { msg("Ya encontraste " + word + ". Busca otra palabra.", "warn"); return; }
+    // Cuenta las palabras encontradas
     var idx = Object.keys(game.found).length;
     game.found[word] = idx;
     cells.forEach(function (p) { var e = $cell(p[0], p[1]); e.classList.add("is-found", "f" + (idx % 6)); });
@@ -122,6 +129,7 @@ HC.ready(function () {
     if (game.hints >= MAX_HINTS) { msg("Ya usaste las " + MAX_HINTS + " pistas disponibles.", "warn"); return; }
     var left = game.p.words.filter(function (w) { return !Object.prototype.hasOwnProperty.call(game.found, w.text); }); if (!left.length) return;
     var w = left[Math.floor(Math.random() * left.length)], e = $cell(w.cells[0][0], w.cells[0][1]);
+    // Las pistas restan puntos
     game.hints++; game.score = Math.max(0, game.score - 15); document.getElementById("gScore").textContent = game.score;
     e.classList.add("is-hint"); setTimeout(function () { e.classList.remove("is-hint"); }, 2600);
     msg("Pista: una palabra empieza en la letra resaltada (" + (MAX_HINTS - game.hints) + " restantes).", "warn");
@@ -129,12 +137,14 @@ HC.ready(function () {
   }
 
   /* ---------- Resultados ---------- */
+  // Cierra la partida
   function finish() {
     stopTimer(); game.over = true;
     var lv = WS.LEVELS[game.level], bonus = Math.max(0, lv.par - game.seconds), total = game.score + bonus;
     var b = best(), prev = b[game.level], nuevo = !prev || total > prev.puntos;
     if (nuevo) { b[game.level] = { puntos: total, tiempo: game.seconds }; HC.Store.write(KEY, b); }
     var found = Object.keys(game.found).length, msgTxt = game.hints === 0 && game.seconds < lv.par / 2 ? "¡Extraordinario! Encontraste todo sin pistas y en muy poco tiempo." : "¡Felicidades! Encontraste todas las palabras del tablero.";
+    // Muestra el resultado final
     root.innerHTML = '<div class="sopa__result"><h2>¡Tablero completado!</h2><p class="lead">' + msgTxt + '</p><div class="result__score"><strong>' + total + '</strong><span>puntos</span></div>' +
       '<dl class="result__stats"><div><dt>Palabras encontradas</dt><dd>' + found + " de " + game.p.words.length + "</dd></div><div><dt>Tiempo utilizado</dt><dd>" + fmt(game.seconds) + "</dd></div><div><dt>Puntos por palabras</dt><dd>" + (game.score + game.hints * 15) + "</dd></div><div><dt>Bono por rapidez</dt><dd>+" + bonus + "</dd></div><div><dt>Pistas usadas</dt><dd>" + game.hints + "</dd></div><div><dt>Dificultad</dt><dd>" + lv.label + "</dd></div></dl>" +
       (nuevo ? '<p class="notice notice--ok">¡Nuevo mejor resultado en nivel ' + lv.label.toLowerCase() + "!</p>" : '<p class="muted">Tu mejor resultado en este nivel: ' + prev.puntos + " puntos en " + fmt(prev.tiempo) + ".</p>") +

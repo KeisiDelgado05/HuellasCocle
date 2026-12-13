@@ -1,36 +1,45 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- Configuración básica de la página de acceso -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Acceso privado | Admin</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<!-- Estilos base y del panel -->
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/layout.css">
 <link rel="stylesheet" href="../css/components.css">
 <link rel="stylesheet" href="../css/admin.css">
 <script src="../js/admin/theme.js"></script>
+<!-- Aplica el tema claro u oscuro antes de mostrar la página -->
 <link rel="stylesheet" href="../css/redesign.css">
 <link rel="stylesheet" href="../css/tema.css">
 </head>
+<!-- Cuerpo de la pantalla de inicio de sesión -->
 <body class="admin" data-admin data-root="../">
 <main class="login-wrap" id="contenido">
+  <!-- Tarjeta central con la marca y el formulario -->
   <div class="login-card">
     <a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-paw"/></svg>HuellasCoclé</a>
     <span class="adm-login-eyebrow">HUELLASCOCLÉ / ACCESO PRIVADO</span>
     <h1>Login</h1>
     <p>Acceso de gestión para cuidar cada detalle de la comunidad.</p>
+    <!-- Aquí aparecen los mensajes de error -->
     <div id="loginMsg" role="alert"></div>
+    <!-- Formulario: pide usuario y contraseña -->
     <form id="loginForm" novalidate>
       <div class="field"><label for="user">Usuario</label><input class="input" id="user" type="text" autocomplete="username" required></div>
       <div class="field"><label for="pass">Contraseña</label><input class="input" id="pass" type="password" autocomplete="current-password" required></div>
       <button class="btn btn--primary" type="submit">Iniciar sesión</button>
     </form>
+    <!-- Aviso de que es un acceso solo académico -->
     <p class="field-hint">Acceso académico: las credenciales se guardan en este navegador y no constituyen un sistema de autenticación seguro para producción.</p>
     <a class="login-back link" href="../index.html">Volver al sitio</a>
   </div>
 </main>
+<!-- Programas necesarios, incluido el de autenticación -->
 <script src="../js/core/data.js"></script>
 <script src="../js/core/ui.js"></script>
 <script src="../js/core/shop.js"></script>
@@ -38,6 +47,7 @@
 <script src="../js/core/identidad.js"></script>
 <script src="../js/core/layout.js"></script>
 <script src="../js/admin/auth.js"></script>
+<!-- Al enviar el formulario se validan los datos y se entra al panel -->
 <script>
 HC.ready(function () {
   if (HC.Auth.isLogged()) { location.replace("panel.html"); return; }

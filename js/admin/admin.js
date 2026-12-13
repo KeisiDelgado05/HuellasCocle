@@ -1,5 +1,6 @@
 /* HuellasCoclé - Panel administrativo: navegación, tablas, formularios, mensajes y configuración */
 HC.ready(function () {
+  // Sin una sesión iniciada no se puede usar el panel
   if (!HC.Auth.guard()) return;
   var ME = HC.Auth.user(), CAN = HC.Auth.can, ES_ADMIN = HC.Auth.isAdmin();
   (function () {
@@ -10,6 +11,7 @@ HC.ready(function () {
   })();
   function aviso(txt) { UI.toast(txt || "Tu acceso no permite hacer este cambio. Pídeselo al administrador.", "error"); }
   var S = HC.Store, UI = HC.UI, esc = UI.esc, A = HC.ADMIN, E = A.ENTITIES, D = HC.Dash;
+  // Atajo para buscar elementos por su id
   var $ = function (id) { return document.getElementById(id); };
   var view = $("view"), bar = $("pageBar"), side = $("side"), PAGE = 8;
 
@@ -24,6 +26,7 @@ HC.ready(function () {
     return l.filter(function (r) { return r.estado === e.pendingBadge; }).length;
   }
   function statusOf(e, r) { return r[e.statusKey || "estado"]; }
+  // Da formato a cada dato antes de ponerlo en las tablas
   function fmt(kind, v, r) {
     if (kind === "fecha") return UI.fechaCorta(v);
     if (kind === "fechaHora") return v ? new Date(v).toLocaleString("es-PA", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).replace(/\./g, "") : "";
@@ -70,6 +73,7 @@ HC.ready(function () {
       });
       h += "</div></details>";
     });
+    // Dibuja el menú lateral
     $("admNav").innerHTML = h;
   }
   $("admNav").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (b) { location.hash = b.getAttribute("data-v"); side.classList.remove("is-open"); } });
@@ -96,6 +100,7 @@ HC.ready(function () {
     $("bellPop").innerHTML = "<h4>Notificaciones</h4>" + (rows.length ? rows.map(function (r) { return '<button type="button" class="pop-item" data-goto="' + r[0] + '"><span class="ic-tile">' + UI.icon(r[1]) + "</span><span>" + esc(r[2]) + "<small>" + r[3] + "</small></span></button>"; }).join("") : '<p class="empty-note">No hay pendientes por atender.</p>');
   }
   $("bellBtn").addEventListener("click", function () { var p = $("bellPop"), o = p.classList.contains("is-open"); closePops(); notifications(); if (!o) p.classList.add("is-open"); });
+  // Abre y cierra el menú de la cuenta
   $("userBtn").addEventListener("click", function () { var p = $("userPop"), o = p.classList.contains("is-open"); closePops(); if (!o) p.classList.add("is-open"); });
 
   var gs = $("gSearch");
@@ -130,6 +135,7 @@ HC.ready(function () {
   function route() {
     var v = (location.hash || "#resumen").slice(1);
     buildNav(v); notifications(); bar.hidden = true; bar.innerHTML = ""; view.onclick = null;
+    // Cambia el título según la vista y la persona
     var sub = $("viewSub"), t = $("viewTitle");
     if (E[v]) { t.textContent = E[v].label; sub.textContent = ""; return entityView(v); }
     if (v === "mensajes") { t.textContent = "Mensajes"; sub.textContent = "Consultas recibidas desde el formulario de contacto."; return mensajesView(); }
@@ -170,6 +176,7 @@ HC.ready(function () {
     bar.hidden = !(puedeCrear || soloLeer); bar.innerHTML = (soloLeer ? '<p class="muted" style="margin:0;font-size:.85rem">Solo lectura: con tu acceso puedes consultar este módulo, pero no modificarlo.</p>' : "") + (!puedeCrear ? "" : '<button type="button" class="abtn abtn--primary" id="newBtn">' + UI.icon("plus") + "Nuevo: " + esc(e.single) + "</button>");
     if (puedeCrear) $("newBtn").addEventListener("click", function () { openForm(key); });
     var f2opts = "";
+    // Prepara los filtros de la tabla actual
     if (e.filter2) { var seen = {}; itemsOf(key).forEach(function (r) { if (r[e.filter2.k]) seen[r[e.filter2.k]] = 1; }); f2opts = '<option value="">' + e.filter2.l + ": todas</option>" + Object.keys(seen).sort().map(function (v) { return '<option value="' + esc(v) + '"' + (s.f2 === v ? " selected" : "") + ">" + esc(e.filter2.fmt ? fmt(e.filter2.fmt, v) : v) + "</option>"; }).join(""); }
     view.innerHTML = '<div class="tbl-tools"><div class="field-s"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label class="visually-hidden" for="tq">Buscar</label><input id="tq" type="search" placeholder="Buscar en este módulo" value="' + esc(s.q) + '"></div>' +
       '<label class="visually-hidden" for="ts">Estado</label><select id="ts"><option value="">Todos los estados</option>' + stOpts.map(function (o) { return '<option value="' + o[0] + '"' + (s.st === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>" +
@@ -250,6 +257,7 @@ HC.ready(function () {
   }
 
   /* ---------- Formulario ---------- */
+  // Reduce las imágenes para que ocupen menos espacio
   function resizeImage(file, cb) {
     var fr = new FileReader();
     fr.onload = function () {
@@ -284,6 +292,7 @@ HC.ready(function () {
     var box = UI.openModal(h, { label: "Formulario" }), form = box.querySelector("form");
     var vals = function () { var d = {}; e.fields.forEach(function (f) { if (f.t === "images") return; var el = form.elements[f.k]; d[f.k] = f.t === "check" ? el.checked : el.value; }); return d; };
     var conditional = function () { var d = vals(); e.fields.forEach(function (f) { if (f.showIf) form.querySelector('[data-f="' + f.k + '"]').style.display = f.showIf(d) ? "" : "none"; }); };
+    // Muestra u oculta campos según lo que se elija
     form.addEventListener("input", conditional); form.addEventListener("change", conditional); conditional();
     var drawPics = function () { var p = form.querySelector("#previews"); if (!p) return; p.innerHTML = pics.map(function (s, i) { return '<figure><img src="' + esc(UI.img(s)) + '" alt="Vista previa ' + (i + 1) + '"><button type="button" data-rm="' + i + '" aria-label="Quitar imagen">' + UI.icon("close") + "</button></figure>"; }).join(""); };
     drawPics();
@@ -357,6 +366,7 @@ HC.ready(function () {
         UI.toast("Apariencia: " + { claro: "modo claro", oscuro: "modo oscuro", auto: "automático" }[m]);
       });
     });
+    // Las opciones sensibles quedan solo para el administrador
     if (!CAN("ajustes")) {
       view.querySelector(".settings").outerHTML = '<section class="card" style="margin-bottom:.9rem"><h3>Opciones reservadas al administrador</h3><p class="muted" style="font-size:.9rem;margin:.3rem 0 0">Los datos del sitio, el acceso, el respaldo, el restablecimiento de datos y las imágenes de portada y de NalAI solo las puede cambiar el administrador. Aquí puedes elegir la apariencia del panel.</p></section>';
       return;

@@ -5,6 +5,7 @@
   var PREFIX = "hc_";
   var SEED_FLAG = "seeded_v2";
 
+  // Tipos de registros que maneja la plataforma
   HC.COLECCIONES = ["adopciones", "reportes", "solicitudes", "jornadas", "publicaciones", "organizaciones", "productos", "pedidos"];
   var TITLE = { adopciones: "nombre", reportes: "nombre", solicitudes: "animalNombre", jornadas: "nombre", publicaciones: "titulo", organizaciones: "nombre", productos: "nombre", pedidos: "codigo" };
   var NOUN = { adopciones: "el animal", reportes: "el reporte", solicitudes: "la solicitud de adopción de", jornadas: "la jornada", publicaciones: "la publicación", organizaciones: "el registro", productos: "el producto", pedidos: "el pedido" };
@@ -13,6 +14,7 @@
   function read(key, fallback) {
     try { var raw = localStorage.getItem(PREFIX + key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
   }
+  // Guarda datos en el navegador y avisa si falla
   function write(key, value) {
     try { localStorage.setItem(PREFIX + key, JSON.stringify(value)); return true; } catch (e) { HC.lastStorageError = e; return false; }
   }
@@ -21,6 +23,7 @@
   /* ---- Fechas ---- */
   HC.pad = function (n) { return String(n).padStart(2, "0"); };
   HC.isoDate = function (d) { return d.getFullYear() + "-" + HC.pad(d.getMonth() + 1) + "-" + HC.pad(d.getDate()); };
+  // Funciones para trabajar con fechas
   HC.today = function () { return HC.isoDate(new Date()); };
   HC.addDays = function (n) { var d = new Date(); d.setDate(d.getDate() + n); return HC.isoDate(d); };
   function hoursAgo(h) { return new Date(Date.now() - h * 3600000).toISOString(); }
@@ -29,6 +32,7 @@
 
   /* ---- Almacén ---- */
   var Store = (HC.Store = {
+    // Almacén: consultar, guardar y eliminar registros
     all: function (col) { return read(col, []); },
     published: function (col) { return read(col, []).filter(function (r) { return r.estado === "publicado"; }); },
     get: function (col, id) { return read(col, []).find(function (r) { return r.id === id; }) || null; },
@@ -77,6 +81,7 @@
       if (ok) Store.log("mensaje", "Nuevo mensaje de contacto: «" + m.asunto + "»", "Mensajes");
       return ok;
     },
+    // Guarda los mensajes de contacto
     saveMensajes: function (list) { return write("mensajes", list); },
 
     reset: function () {
@@ -97,6 +102,7 @@
 
   function buildSeed() {
     var D = HC.addDays;
+    // Datos de ejemplo para la primera visita
     var seed = {};
 
     seed.adopciones = [
@@ -146,6 +152,7 @@
         descripcion: "Jornada realizada para orientar a las familias sobre el calendario de vacunación y la desparasitación de perros y gatos.", imagenes: ["img/jornadas/vacunacion.jpg"] }, 400)
     ];
 
+    // Publicaciones de ejemplo
     seed.publicaciones = [
       S("pb-calor", { tipo: "noticia", categoria: "Bienestar animal", titulo: "Calor y mascotas: cómo cuidarlas en la estación seca", fecha: D(-1), imagenes: ["img/publicaciones/calor.jpg"],
         descripcion: "Recomendaciones generales para proteger a perros y gatos de las altas temperaturas.",
@@ -196,6 +203,7 @@
         descripcion: "Poste rascador de sisal con base estable, para que tu gato cuide sus uñas sin dañar los muebles." }, 112)
     ];
 
+    // Solicitudes de adopción de ejemplo
     seed.solicitudes = [
       S("sl-1", { animalId: "ad-luna", animalNombre: "Luna", nombre: "Daniela M.", correo: "", telefono: "", mensaje: "Vivimos en una casa con patio y tenemos experiencia con perros. Nos gustaría conocer a Luna.", estado: "pendiente", notas: "" }, 6),
       S("sl-2", { animalId: "ad-canela", animalNombre: "Canela", nombre: "Carlos R.", correo: "", telefono: "", mensaje: "Quisiera saber qué requisitos hay para adoptar a Canela y si se puede visitar antes de decidir.", estado: "pendiente", notas: "" }, 14),
@@ -224,6 +232,7 @@
     var hadV1 = !!localStorage.getItem(PREFIX + "seeded_v1");
     var seed = buildSeed();
     var existing = {};
+    // Carga los ejemplos sin borrar lo que ya existe
     HC.COLECCIONES.forEach(function (c) { existing[c] = read(c, null); });
 
     HC.COLECCIONES.forEach(function (c) {
@@ -256,6 +265,7 @@
      Solo toca registros que aún tienen la imagen original; lo que el administrador subió o cambió no se modifica. */
   var FOTO_ANTIGUA = { "img/dog-hero.png": "img/animales/luna.jpg" };
   var FOTO_NUEVA_POR_ID = {
+    // Relaciona los registros iniciales con sus fotografías
     "pb-calor": "img/publicaciones/calor.jpg", "pb-esteril": "img/publicaciones/esterilizar.jpg", "pb-adoptar": "img/publicaciones/adoptar.jpg",
     "pb-anuncio": "img/publicaciones/anuncio-jornada.jpg", "pb-agua": "img/publicaciones/abandono.jpg", "pb-promo": "img/publicaciones/placas.jpg",
     "jn-esteril": "img/jornadas/esterilizacion.jpg", "jn-adopcion": "img/jornadas/adopcion.jpg", "jn-charla": "img/jornadas/charla.jpg", "jn-vacunas": "img/jornadas/vacunacion.jpg",

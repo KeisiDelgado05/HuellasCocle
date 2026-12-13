@@ -31,6 +31,26 @@ El sistema cuenta tanto con un **portal publico interactivo** para ciudadanos y 
 
 </div>
 
+### Asistente virtual NalAI
+
+<div align="center">
+
+![Asistente virtual NalAI en Huellas Cocle](assets/capturas/nalai.png)
+
+*Asistente informativo integrado para orientar a los usuarios dentro de la plataforma.*
+
+</div>
+
+### Minijuego: Sopa de letras
+
+<div align="center">
+
+![Minijuego Sopa de letras en Huellas Cocle](assets/capturas/sopa-de-letras.png)
+
+*Actividad interactiva para fomentar la educacion y el cuidado responsable de las mascotas.*
+
+</div>
+
 ---
 
 ## 03. Diseno UI/UX y Prototipo
@@ -49,7 +69,7 @@ El diseno de interfaces, paleta cromatica y flujos de usuario fueron planificado
 | **Perdidos y encontrados** | Registro y consulta de reportes comunitarios para facilitar reencuentros. |
 | **Jornadas** | Calendario e informacion sobre campanas de vacunacion, esterilizacion y adopcion. |
 | **Productos** | Catalogo de articulos para mascotas con carrito de compras y gestion de pedidos. |
-| **Nalai** | Asistente virtual informativo integrado para orientar a los usuarios dentro del sitio. |
+| **NalAI** | Asistente virtual informativo integrado para orientar a los usuarios dentro del sitio. |
 | **Minijuegos** | Actividades interactivas (como sopa de letras tematica) para fomentar la educacion y el cuidado animal. |
 | **Panel Administrativo** | Control de estadisticas, animales publicados, solicitudes, mensajes, ventas y publicaciones internas. |
 
@@ -69,7 +89,9 @@ El diseno de interfaces, paleta cromatica y flujos de usuario fueron planificado
 HuellasCocle/
 ├── assets/
 │   └── capturas/
-│       └── portada-huellas.png
+│       ├── portada-huellas.png
+│       ├── nalai.png
+│       └── sopa-de-letras.png
 ├── admin/
 ├── css/
 ├── fonts/
@@ -83,25 +105,10 @@ HuellasCocle/
 
 ---
 
-## 07. Instalacion y ejecucion local
-
-1. **Clonar el repositorio:**
-   ```bash
-   git clone [https://github.com/KeisiDelgado05/HuellasCocle.git](https://github.com/KeisiDelgado05/HuellasCocle.git)
-   ```
-2. **Entrar a la carpeta del proyecto:**
-   ```bash
-   cd HuellasCocle
-   ```
-3. **Ejecutar el proyecto:**
-   Abre el archivo `index.html` directamente en tu navegador web o utilizando una extension como **Live Server** en Visual Studio Code.
-
----
-
-## 08. Repositorio y creditos
+## 07. Repositorio y creditos
 
 - **Repositorio oficial:** [github.com/KeisiDelgado05/HuellasCocle](https://github.com/KeisiDelgado05/HuellasCocle)
-- **Desarrollado por:** Keisi Delgado — Proyecto Semestral (Desarrollo de Software V).
+- **Contexto academico:** Proyecto Semestral (Desarrollo de Software V).
 
 <div align="center">
 

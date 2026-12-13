@@ -1,0 +1,695 @@
+// Importa las herramientas básicas de C#.
+// Permite utilizar clases como StringComparison y Action.
+using System;
+
+// Permite trabajar con listas dinámicas, como List<Person>.
+using System.Collections.Generic;
+
+// Permite utilizar códigos de estado HTTP, como NotFound (404).
+using System.Net;
+
+// Permite realizar peticiones HTTP a una API.
+using System.Net.Http;
+
+// Permite convertir automáticamente objetos C# a JSON y viceversa.
+using System.Net.Http.Json;
+
+// Permite trabajar con operaciones asíncronas utilizando Task y async/await.
+using System.Threading.Tasks;
+
+// Importa los modelos del proyecto.
+// Aquí se encuentran Person y los diferentes DTO utilizados.
+using Client.Blazor.Models;
+
+// Permite acceder a la configuración de la aplicación.
+using Microsoft.Extensions.Configuration;
+
+
+// Define el espacio de nombres donde se encuentra este servicio.
+namespace Client.Blazor.Services;
+
+
+// Declara un enumerador llamado ServerTarget.
+// Sirve para identificar los dos servidores disponibles.
+public enum ServerTarget
+{
+    // Representa el servidor que funciona en Windows.
+    Windows,
+
+    // Representa el servidor que funciona en Ubuntu.
+    Ubuntu
+}
+
+
+// PeopleApiService
+// Es el servicio del cliente Blazor encargado de comunicarse con la API.
+// Permite consultar, registrar, actualizar y eliminar personas.
+// También permite cambiar entre los servidores Windows y Ubuntu.
+public class PeopleApiService
+{
+    // Declara un objeto HttpClient.
+    // Se utiliza para enviar solicitudes HTTP a la API.
+    // readonly significa que la variable se asigna en el constructor
+    // y no puede recibir otra instancia posteriormente.
+    private readonly HttpClient _http;
+
+    // Almacena la configuración de la aplicación.
+    // Permite leer las direcciones de los servidores desde appsettings.json.
+    private readonly IConfiguration _configuration;
+
+
+    // Indica cuál es el servidor que se encuentra seleccionado actualmente.
+    // Inicialmente se establece Ubuntu.
+    // private set significa que otros componentes pueden consultar el valor,
+    // pero solamente esta clase puede modificarlo.
+    public ServerTarget CurrentServer { get; private set; } = ServerTarget.Ubuntu;
+
+
+    // Almacena la dirección base del servidor que está activo.
+    // string.Empty significa que inicialmente está vacía.
+    public string CurrentBaseUrl { get; private set; } = string.Empty;
+
+
+    // Guarda la dirección local del servidor Windows.
+    // Se utiliza como valor predeterminado si no existe configuración.
+    public string WindowsUrl { get; private set; } = "http://localhost:5144/";
+
+
+    // Guarda la dirección del servidor Ubuntu.
+    // Se utiliza como valor predeterminado si no existe configuración.
+    public string UbuntuUrl { get; private set; } = "https://talked-cart-essential-technician.trycloudflare.com/";
+
+
+    // Declara un evento que avisa cuando cambia el servidor seleccionado.
+    // Action representa una acción que no necesita recibir parámetros.
+    // El signo ? indica que el evento puede no tener suscriptores.
+    public event Action? OnServerChanged;
+
+
+    // Constructor de la clase.
+    // Recibe HttpClient e IConfiguration mediante inyección de dependencias.
+    public PeopleApiService(HttpClient http, IConfiguration configuration)
+    {
+        // Guarda la instancia de HttpClient recibida.
+        // Así se puede utilizar para comunicarse con la API.
+        _http = http;
+
+        // Guarda el objeto de configuración recibido.
+        // Permite consultar las direcciones y el servidor predeterminado.
+        _configuration = configuration;
+
+        // Ejecuta el método que carga las configuraciones iniciales.
+        LoadConfiguration();
+    }
+
+
+    // Método privado que carga las direcciones y el servidor predeterminado.
+    // private significa que solamente puede utilizarse dentro de esta clase.
+    private void LoadConfiguration()
+    {
+        // Busca la dirección de Windows dentro de ApiSettings:ApiUrl_Windows.
+        // Si no existe, busca ApiUrl_Windows.
+        // Si tampoco existe, utiliza la dirección local predeterminada.
+        // El operador ?? permite utilizar el siguiente valor cuando el anterior es null.
+        var win = _configuration["ApiSettings:ApiUrl_Windows"]
+            ?? _configuration["ApiUrl_Windows"]
+            ?? "http://localhost:5144";
+
+
+        // Busca la dirección del servidor Ubuntu en la configuración.
+        // Si no encuentra la primera opción, intenta con ApiUrl_Ubuntu.
+        // Si tampoco existe, utiliza la dirección predeterminada.
+        var ubu = _configuration["ApiSettings:ApiUrl_Ubuntu"]
+            ?? _configuration["ApiUrl_Ubuntu"]
+            ?? "https://talked-cart-essential-technician.trycloudflare.com";
+
+
+        // Busca cuál servidor debe utilizarse inicialmente.
+        // Primero consulta ApiSettings:DefaultServer.
+        // Si no existe, busca DefaultServer.
+        // Si tampoco existe, selecciona Ubuntu.
+        var def = _configuration["ApiSettings:DefaultServer"]
+            ?? _configuration["DefaultServer"]
+            ?? "Ubuntu";
+
+
+        // Guarda la dirección de Windows después de eliminar espacios
+        // innecesarios al principio y al final.
+        // EnsureTrailingSlash garantiza que termine con una barra /.
+        WindowsUrl = EnsureTrailingSlash(win.Trim());
+
+
+        // Guarda la dirección de Ubuntu con el mismo procedimiento.
+        UbuntuUrl = EnsureTrailingSlash(ubu.Trim());
+
+
+        // Comprueba si la configuración indica que el servidor predeterminado
+        // es Windows. OrdinalIgnoreCase permite comparar sin distinguir
+        // entre mayúsculas y minúsculas.
+        // Si coincide, selecciona Windows; de lo contrario, selecciona Ubuntu.
+        CurrentServer = def.Equals("Windows", StringComparison.OrdinalIgnoreCase)
+            ? ServerTarget.Windows
+            : ServerTarget.Ubuntu;
+
+
+        // Comprueba qué servidor fue seleccionado.
+        // Si es Windows, guarda su dirección en CurrentBaseUrl.
+        // Si es Ubuntu, guarda la dirección correspondiente.
+        // El operador ? : se conoce como operador ternario.
+        CurrentBaseUrl = CurrentServer == ServerTarget.Windows ? WindowsUrl : UbuntuUrl;
+    }
+
+
+    // Método privado y estático que verifica que una dirección
+    // termine correctamente con una barra diagonal /.
+    // static significa que no necesita acceder a una instancia de la clase.
+    private static string EnsureTrailingSlash(string url)
+    {
+        // Comprueba si la dirección está vacía, es null o contiene solamente espacios.
+        // Si ocurre, devuelve una dirección local predeterminada.
+        if (string.IsNullOrWhiteSpace(url)) return "http://localhost:5000/";
+
+        // Comprueba si la dirección ya termina con /.
+        // Si ya la tiene, la devuelve sin modificarla.
+        // Si no la tiene, agrega la barra al final.
+        return url.EndsWith('/') ? url : url + "/";
+    }
+
+
+    // Método público que permite alternar entre Windows y Ubuntu.
+    // Devuelve el servidor que queda seleccionado.
+    public ServerTarget ToggleServer()
+    {
+        // Comprueba cuál servidor está activo y selecciona el contrario.
+        // Si está Windows, cambia a Ubuntu.
+        // Si está Ubuntu, cambia a Windows.
+        CurrentServer = CurrentServer == ServerTarget.Windows ? ServerTarget.Ubuntu : ServerTarget.Windows;
+
+
+        // Actualiza la dirección base dependiendo del nuevo servidor seleccionado.
+        CurrentBaseUrl = CurrentServer == ServerTarget.Windows ? WindowsUrl : UbuntuUrl;
+
+
+        // Ejecuta el evento para avisar a los componentes suscritos
+        // que el servidor ha cambiado.
+        // ?. evita ejecutar Invoke si no hay ningún suscriptor.
+        OnServerChanged?.Invoke();
+
+
+        // Devuelve el servidor que quedó seleccionado.
+        return CurrentServer;
+    }
+
+
+    // Método público para seleccionar directamente un servidor.
+    // Recibe un valor del enumerador ServerTarget.
+    public void SetServer(ServerTarget target)
+    {
+        // Comprueba si el servidor solicitado es diferente al actual.
+        // Si es el mismo, no realiza ningún cambio.
+        if (CurrentServer != target)
+        {
+            // Actualiza el servidor seleccionado.
+            CurrentServer = target;
+
+
+            // Actualiza la dirección base según el servidor seleccionado.
+            CurrentBaseUrl = CurrentServer == ServerTarget.Windows ? WindowsUrl : UbuntuUrl;
+
+
+            // Notifica a los componentes que se realizó un cambio de servidor.
+            OnServerChanged?.Invoke();
+        }
+    }
+
+
+    // Método asíncrono que obtiene la lista de personas desde la API.
+    // Puede recibir un texto de búsqueda opcional.
+    // async permite utilizar await dentro del método.
+    // Task<List<Person>> indica que devolverá una tarea cuyo resultado
+    // será una lista de objetos Person.
+    // El parámetro search puede ser null si no se desea filtrar.
+    public async Task<List<Person>> GetPeopleAsync(string? search = null)
+    {
+        // Construye la dirección del endpoint que obtiene todas las personas.
+        // CurrentBaseUrl representa el servidor que está activo.
+        var endpoint = $"{CurrentBaseUrl}api/people";
+
+
+        // Comprueba si el usuario escribió algún texto de búsqueda.
+        // IsNullOrWhiteSpace verifica que no sea null, vacío o espacios.
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            // Agrega el parámetro search a la dirección del endpoint.
+            // Trim elimina los espacios al principio y al final.
+            // Uri.EscapeDataString convierte caracteres especiales
+            // para que puedan enviarse correctamente dentro de una URL.
+            endpoint += $"?search={Uri.EscapeDataString(search.Trim())}";
+        }
+
+
+        // try contiene las instrucciones que pueden generar errores.
+        try
+        {
+            // Envía una petición GET al endpoint.
+            // GetFromJsonAsync solicita los datos y los convierte
+            // automáticamente desde JSON a una lista de objetos Person.
+            // await espera la respuesta sin bloquear el hilo de ejecución.
+            var result = await _http.GetFromJsonAsync<List<Person>>(endpoint);
+
+
+            // Devuelve la lista obtenida.
+            // Si el resultado es null, devuelve una lista vacía.
+            // new List<Person>() crea una nueva lista sin elementos.
+            return result ?? new List<Person>();
+        }
+
+        // Captura errores relacionados con las solicitudes HTTP.
+        catch (HttpRequestException ex)
+        {
+            // Genera un nuevo error con información más específica.
+            // Indica el servidor activo, su dirección y el mensaje original.
+            // ex contiene los detalles del error que ocurrió.
+            throw new Exception($"Error de conexión con el servidor {CurrentServer} ({CurrentBaseUrl}): {ex.Message}", ex);
+        }
+    }
+
+
+    // Método asíncrono que busca una persona mediante su identificador.
+    // Recibe un número entero id.
+    // Devuelve un objeto Person o null si no existe.
+    public async Task<Person?> GetByIdAsync(int id)
+    {
+        // Construye la dirección del endpoint agregando el ID de la persona.
+        // Ejemplo: http://localhost:5144/api/people/5
+        var endpoint = $"{CurrentBaseUrl}api/people/{id}";
+
+
+        // Inicia el bloque de manejo de errores.
+        try
+        {
+            // Envía una petición GET para consultar una persona específica.
+            var response = await _http.GetAsync(endpoint);
+
+
+            // Comprueba si la API responde con el código HTTP 404.
+            // NotFound significa que el registro solicitado no existe.
+            if (response.StatusCode == HttpStatusCode.NotFound)
+
+                // Devuelve null porque no se encontró la persona.
+                return null;
+
+
+            // Comprueba que la respuesta HTTP sea exitosa.
+            // Si existe un error HTTP, genera una excepción.
+            response.EnsureSuccessStatusCode();
+
+
+            // Lee el contenido de la respuesta y lo convierte
+            // desde JSON a un objeto Person.
+            return await response.Content.ReadFromJsonAsync<Person>();
+        }
+
+        // Captura los errores producidos durante la comunicación HTTP.
+        catch (HttpRequestException ex)
+        {
+            // Genera un error indicando qué ID se intentaba consultar
+            // y en cuál servidor ocurrió el problema.
+            throw new Exception($"Error al consultar ID {id} en {CurrentServer}: {ex.Message}", ex);
+        }
+    }
+
+
+    // Método asíncrono encargado de registrar una persona nueva.
+    // Recibe un PersonCreateDto con los datos necesarios para crearla.
+    // Devuelve el objeto Person creado por la API.
+    public async Task<Person> CreateAsync(PersonCreateDto dto)
+    {
+        // Construye la dirección del endpoint de creación de personas.
+        var endpoint = $"{CurrentBaseUrl}api/people";
+
+
+        // Inicia el bloque de manejo de errores.
+        try
+        {
+            // Envía una petición POST a la API.
+            // PostAsJsonAsync convierte automáticamente el DTO a JSON
+            // y lo envía en el cuerpo de la solicitud.
+            var response = await _http.PostAsJsonAsync(endpoint, dto);
+
+
+            // Comprueba si la respuesta del servidor fue exitosa.
+            // Si no fue exitosa, entra en este bloque.
+            if (!response.IsSuccessStatusCode)
+            {
+                // Lee el mensaje de error enviado por la API.
+                var errorText = await response.Content.ReadAsStringAsync();
+
+
+                // Genera una excepción con el código de respuesta
+                // y el mensaje de error recibido.
+                throw new Exception($"Error al crear ({response.StatusCode}): {errorText}");
+            }
+
+
+            // Lee la respuesta JSON y la convierte en un objeto Person.
+            // Normalmente contiene los datos de la persona recién registrada.
+            var created = await response.Content.ReadFromJsonAsync<Person>();
+
+
+            // Devuelve el objeto creado.
+            // Si la API no devuelve un objeto, crea uno utilizando
+            // el nombre y la edad que llegaron en el DTO.
+            return created ?? new Person { Name = dto.Name, Age = dto.Age };
+        }
+
+        // Captura errores relacionados con la comunicación HTTP.
+        catch (HttpRequestException ex)
+        {
+            // Informa que ocurrió un problema al enviar la solicitud de creación.
+            throw new Exception($"Error al enviar creación a {CurrentServer}: {ex.Message}", ex);
+        }
+    }
+
+
+    // Método asíncrono que actualiza los datos de una persona existente.
+    // Recibe el ID del registro y un DTO con los nuevos datos.
+    // Task indica que es una operación asíncrona que no devuelve un objeto.
+    public async Task UpdateAsync(int id, PersonUpdateDto dto)
+    {
+        // Construye el endpoint agregando el ID de la persona que se actualizará.
+        var endpoint = $"{CurrentBaseUrl}api/people/{id}";
+
+
+        // Inicia el bloque de manejo de errores.
+        try
+        {
+            // Envía una petición PUT al servidor.
+            // PutAsJsonAsync convierte el DTO a JSON y lo envía.
+            // PUT se utiliza para actualizar un registro existente.
+            var response = await _http.PutAsJsonAsync(endpoint, dto);
+
+
+            // Comprueba si el servidor respondió correctamente.
+            if (!response.IsSuccessStatusCode)
+            {
+                // Lee el mensaje de error enviado por el servidor.
+                var errorText = await response.Content.ReadAsStringAsync();
+
+
+                // Genera una excepción con el código HTTP y el mensaje recibido.
+                throw new Exception($"Error al actualizar ({response.StatusCode}): {errorText}");
+            }
+        }
+
+        // Captura errores de comunicación HTTP.
+        catch (HttpRequestException ex)
+        {
+            // Informa que ocurrió un problema al actualizar en el servidor activo.
+            throw new Exception($"Error al actualizar en {CurrentServer}: {ex.Message}", ex);
+        }
+    }
+
+
+    // Método asíncrono encargado de eliminar una persona.
+    // Recibe el ID del registro que se desea eliminar.
+    public async Task DeleteAsync(int id)
+    {
+        // Construye la dirección del endpoint utilizando el ID de la persona.
+        var endpoint = $"{CurrentBaseUrl}api/people/{id}";
+
+
+        // Inicia el bloque de manejo de errores.
+        try
+        {
+            // Envía una petición DELETE al servidor.
+            // Esta operación solicita eliminar el registro indicado.
+            var response = await _http.DeleteAsync(endpoint);
+
+
+            // Comprueba si la respuesta fue exitosa.
+            // También permite el código 404 (NotFound), porque significa
+            // que el registro ya no existe en el servidor.
+            if (!response.IsSuccessStatusCode && response.StatusCode != HttpStatusCode.NotFound)
+            {
+                // Lee el mensaje de error que envió la API.
+                var errorText = await response.Content.ReadAsStringAsync();
+
+
+                // Genera una excepción indicando el código y el mensaje del error.
+                throw new Exception($"Error al eliminar ({response.StatusCode}): {errorText}");
+            }
+        }
+
+        // Captura errores relacionados con la solicitud HTTP.
+        catch (HttpRequestException ex)
+        {
+            // Informa que ocurrió un problema durante la eliminación.
+            throw new Exception($"Error al eliminar en {CurrentServer}: {ex.Message}", ex);
+        }
+    }
+
+
+    // Método que construye y devuelve la dirección para consultar
+    // el reporte de personas en formato PDF.
+    // Recibe un parámetro de búsqueda opcional.
+    // No descarga el PDF, solamente devuelve su URL.
+    public string GetReportPdfUrl(string? search = null)
+    {
+        // Construye la dirección del endpoint encargado del reporte PDF.
+        var endpoint = $"{CurrentBaseUrl}api/people/report/pdf";
+
+
+        // Comprueba si se recibió un texto de búsqueda.
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            // Agrega el filtro de búsqueda a la dirección.
+            // EscapeDataString protege los caracteres especiales.
+            endpoint += $"?search={Uri.EscapeDataString(search.Trim())}";
+        }
+
+
+        // Devuelve la dirección completa del endpoint.
+        return endpoint;
+    }
+
+
+    // Método asíncrono que descarga el reporte PDF.
+    // Devuelve un arreglo de bytes que representa el contenido del archivo.
+    // Puede recibir un filtro de búsqueda opcional.
+    public async Task<byte[]> DownloadReportPdfBytesAsync(string? search = null)
+    {
+        // Obtiene la dirección del endpoint del reporte PDF.
+        // Reutiliza el método GetReportPdfUrl.
+        var endpoint = GetReportPdfUrl(search);
+
+
+        // Inicia el bloque de manejo de errores.
+        try
+        {
+            // Envía una petición GET para descargar el reporte PDF.
+            var response = await _http.GetAsync(endpoint);
+
+
+            // Comprueba si el servidor activo responde con el código 404.
+            // Esto puede ocurrir si el servidor todavía no tiene implementado
+            // el endpoint nativo para generar el PDF.
+            if (response.StatusCode == HttpStatusCode.NotFound)
+            {
+                // Si el endpoint no existe en el servidor activo,
+                // se utiliza una alternativa para generar el reporte.
+                // Primero se obtienen los datos actuales de las personas.
+                var people = await GetPeopleAsync(search);
+
+
+                // Crea un objeto anónimo con la información necesaria
+                // para enviar los datos al servicio generador del PDF.
+                var fallbackPayload = new
+                {
+                    // Incluye la lista de personas obtenida anteriormente.
+                    People = people,
+
+                    // Indica el nombre del servidor que se está utilizando.
+                    // El nombre cambia dependiendo de si es Ubuntu o Windows.
+                    ServerName = CurrentServer == ServerTarget.Ubuntu ? "Ubuntu Server (AWS Cloud)" : "Windows Server (Local)",
+
+                    // Indica el nombre de la base de datos correspondiente.
+                    DatabaseName = CurrentServer == ServerTarget.Ubuntu ? "crud_windows_forms_ubu" : "crud_windows_forms_win",
+
+                    // Incluye el texto utilizado para filtrar la información.
+                    Search = search
+                };
+
+
+                // Construye la dirección del endpoint alternativo.
+                // En este caso utiliza WindowsUrl, independientemente
+                // de cuál sea el servidor principal seleccionado.
+                var fallbackUrl = $"{WindowsUrl}api/people/report/pdf/generate";
+
+
+                // Envía una petición POST al endpoint alternativo.
+                // El objeto fallbackPayload se convierte automáticamente a JSON.
+                var localResponse = await _http.PostAsJsonAsync(fallbackUrl, fallbackPayload);
+
+
+                // Comprueba si el servidor alternativo generó correctamente el PDF.
+                if (localResponse.IsSuccessStatusCode)
+                {
+                    // Lee el contenido de la respuesta como un arreglo de bytes.
+                    // Devuelve los bytes correspondientes al archivo PDF.
+                    return await localResponse.Content.ReadAsByteArrayAsync();
+                }
+            }
+
+
+            // Comprueba si la respuesta original fue exitosa.
+            // Si hubo un error HTTP, genera una excepción.
+            response.EnsureSuccessStatusCode();
+
+
+            // Convierte el contenido recibido del servidor en bytes.
+            // Esto permite trabajar con el archivo PDF descargado.
+            return await response.Content.ReadAsByteArrayAsync();
+        }
+
+        // Captura errores relacionados con la comunicación HTTP.
+        catch (HttpRequestException ex)
+        {
+            // Genera un error indicando en qué servidor ocurrió el problema.
+            throw new Exception($"Error al generar el reporte en {CurrentServer}: {ex.Message}", ex);
+        }
+    }
+
+
+    // Método asíncrono que envía una consulta al servicio MCP.
+    // Recibe el mensaje prompt y el proveedor que procesará la consulta.
+    // Por defecto, el proveedor seleccionado es Gemini.
+    // Devuelve una respuesta del tipo McpQueryResponseDto.
+    public async Task<McpQueryResponseDto> SendMcpQueryAsync(string prompt, string provider = "gemini")
+    {
+        // Construye la dirección del endpoint encargado de recibir
+        // las consultas MCP.
+        var endpoint = $"{CurrentBaseUrl}api/mcp/query";
+
+
+        // Crea un objeto de solicitud utilizando el modelo McpQueryRequestDto.
+        var payload = new McpQueryRequestDto
+        {
+            // Guarda el texto que escribió el usuario.
+            Prompt = prompt,
+
+            // Guarda el proveedor seleccionado, por ejemplo Gemini.
+            Provider = provider,
+
+            // Indica a qué servidor se dirige la consulta.
+            // Si es Windows, envía "windows".
+            // Si es Ubuntu, envía "ubuntu".
+            Target = CurrentServer == ServerTarget.Windows ? "windows" : "ubuntu"
+        };
+
+
+        // Inicia el bloque de manejo de errores.
+        try
+        {
+            // Envía una petición POST al endpoint MCP.
+            // El objeto payload se convierte automáticamente a JSON.
+            var response = await _http.PostAsJsonAsync(endpoint, payload);
+
+
+            // Comprueba si el servidor respondió con un estado exitoso.
+            if (!response.IsSuccessStatusCode)
+            {
+                // Lee el contenido del error que devolvió el servidor.
+                var errorBody = await response.Content.ReadAsStringAsync();
+
+
+                // Devuelve un objeto de respuesta indicando que la operación falló.
+                return new McpQueryResponseDto
+                {
+                    // Indica que la consulta no se realizó correctamente.
+                    IsSuccess = false,
+
+                    // Guarda un mensaje con el servidor, el código HTTP
+                    // y el contenido del error.
+                    Reply = $"Error al enviar consulta a {CurrentServer} ({response.StatusCode}): {errorBody}",
+
+                    // Guarda directamente el mensaje de error.
+                    ErrorMessage = errorBody
+                };
+            }
+
+
+            // Si la respuesta fue exitosa, lee el JSON recibido
+            // y lo convierte en un objeto McpQueryResponseDto.
+            var result = await response.Content.ReadFromJsonAsync<McpQueryResponseDto>();
+
+
+            // Devuelve el resultado obtenido.
+            // Si el servidor no devuelve contenido válido y result es null,
+            // crea una respuesta indicando que se recibió una respuesta vacía.
+            return result ?? new McpQueryResponseDto
+            {
+                // Indica que no se obtuvo una respuesta válida.
+                IsSuccess = false,
+
+                // Mensaje que explica el problema.
+                Reply = "Respuesta vacía recibida del servidor."
+            };
+        }
+
+        // Captura cualquier excepción que ocurra durante esta operación.
+        // A diferencia de otros métodos, utiliza Exception para abarcar
+        // distintos tipos de errores.
+        catch (Exception ex)
+        {
+            // Devuelve un objeto de respuesta indicando el problema.
+            // En lugar de lanzar nuevamente una excepción, informa el error
+            // mediante las propiedades del DTO.
+            return new McpQueryResponseDto
+            {
+                // Indica que la consulta no fue exitosa.
+                IsSuccess = false,
+
+                // Describe el problema e identifica el servidor activo.
+                Reply = $"Error de conexión con el servidor activo ({CurrentServer}): {ex.Message}",
+
+                // Guarda el mensaje original de la excepción.
+                ErrorMessage = ex.Message
+            };
+        }
+    }
+
+
+    // Método asíncrono que consulta el resumen de uso del servicio MCP.
+    // Recibe el nombre del proveedor.
+    // Por defecto utiliza Gemini.
+    // Devuelve un objeto McpUsageSummaryDto o null si ocurre un error.
+    public async Task<McpUsageSummaryDto?> GetMcpUsageAsync(string provider = "gemini")
+    {
+        // Construye la dirección del endpoint de estadísticas de uso.
+        // Incluye el proveedor como parámetro de consulta en la URL.
+        var endpoint = $"{CurrentBaseUrl}api/mcp/usage?provider={provider}";
+
+
+        // Inicia el bloque de manejo de errores.
+        try
+        {
+            // Envía una petición GET al servidor.
+            // Lee la respuesta JSON y la convierte en McpUsageSummaryDto.
+            return await _http.GetFromJsonAsync<McpUsageSummaryDto>(endpoint);
+        }
+
+        // Captura cualquier excepción que ocurra durante la consulta.
+        catch
+        {
+            // Si ocurre un error, devuelve null.
+            // Esto evita que el error interrumpa directamente
+            // el flujo de ejecución de este método.
+            return null;
+        }
+    }
+
+
+// Cierra la clase PeopleApiService.
+// Aquí terminan todos los métodos encargados de comunicarse con la API.
+}

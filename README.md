@@ -21,35 +21,17 @@ El sistema cuenta tanto con un **portal publico interactivo** para ciudadanos y 
 
 ---
 
-## 02. Vista previa del sistema y panel administrativo
+## 02. Vista previa del sistema
 
 <div align="center">
 
-[![Vista previa de Huellas Cocle y Panel Administrativo](assets/capturas/portada-huellas.png)](https://keisidelgado05.github.io/HuellasCocle/)
-
-*Interfaz principal del portal ciudadano (izquierda) y panel de gestion administrativa (derecha).*
+[![Portal y Panel Administrativo](https://raw.githubusercontent.com/KeisiDelgado05/HuellasCocle/main/assets/capturas/portada-huellas.png)](https://keisidelgado05.github.io/HuellasCocle/)
 
 </div>
 
-### Asistente virtual NalAI
-
-<div align="center">
-
-![Asistente virtual NalAI en Huellas Cocle](assets/capturas/nalai.png)
-
-*Asistente informativo integrado para orientar a los usuarios dentro de la plataforma.*
-
-</div>
-
-### Minijuego: Sopa de letras
-
-<div align="center">
-
-![Minijuego Sopa de letras en Huellas Cocle](assets/capturas/sopa-de-letras.png)
-
-*Actividad interactiva para fomentar la educacion y el cuidado responsable de las mascotas.*
-
-</div>
+| Asistente NalAI | Minijuego Sopa de Letras |
+| :---: | :---: |
+| ![Asistente NalAI](https://raw.githubusercontent.com/KeisiDelgado05/HuellasCocle/main/assets/capturas/nalai.png) | ![Sopa de Letras](https://raw.githubusercontent.com/KeisiDelgado05/HuellasCocle/main/assets/capturas/sopa-de-letras.png) |
 
 ---
 
